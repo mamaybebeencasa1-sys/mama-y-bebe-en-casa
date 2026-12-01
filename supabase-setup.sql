@@ -205,6 +205,52 @@ $$;
 revoke all on function public.register_site_visitor(uuid) from public, anon, authenticated;
 grant execute on function public.register_site_visitor(uuid) to anon, authenticated;
 
+create table if not exists public.appointments (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  visitor_name text not null check (char_length(btrim(visitor_name)) between 1 and 100),
+  contact_phone text not null check (char_length(btrim(contact_phone)) between 7 and 25),
+  requested_at timestamp without time zone not null,
+  status text not null default 'pending' check (status in ('pending', 'confirmed', 'cancelled')),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists appointments_user_id_requested_at_idx
+  on public.appointments (user_id, requested_at desc);
+create index if not exists appointments_requested_at_idx
+  on public.appointments (requested_at desc);
+
+alter table public.appointments enable row level security;
+revoke all on public.appointments from public, anon, authenticated;
+grant select, insert on public.appointments to authenticated;
+grant update (status) on public.appointments to authenticated;
+
+drop policy if exists "Users can read their own appointments and admins can read all" on public.appointments;
+create policy "Users can read their own appointments and admins can read all"
+  on public.appointments
+  for select
+  to authenticated
+  using ((select auth.uid()) = user_id or public.is_admin());
+
+drop policy if exists "Users can request appointments for themselves" on public.appointments;
+create policy "Users can request appointments for themselves"
+  on public.appointments
+  for insert
+  to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and status = 'pending'
+    and requested_at > (now() at time zone 'America/Mexico_City')
+  );
+
+drop policy if exists "Admins can update appointment status" on public.appointments;
+create policy "Admins can update appointment status"
+  on public.appointments
+  for update
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
 -- After registering the administrator account, replace the email and run:
 -- update public.profiles
 -- set role = 'admin'

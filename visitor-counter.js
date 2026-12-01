@@ -1,4 +1,4 @@
-import { supabase } from "./supabase-auth.js?v=admin-1";
+import { supabase } from "./supabase-auth.js?v=appointments-1";
 
 const visitorStorageKey = "mama-y-bebe-visitor-v1";
 const visitorIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

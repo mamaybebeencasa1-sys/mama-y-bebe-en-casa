@@ -14,8 +14,13 @@ const accountStatus = document.querySelector("#account-status");
 const passwordUpdateForm = document.querySelector("#account-password-update-form");
 const resetPasswordButton = document.querySelector("#reset-password");
 const signoutButton = document.querySelector("#account-signout");
-const accountViewLink = document.querySelector('[data-view="cuenta"]');
+const accountMenuToggle = document.querySelector("#account-menu-toggle");
+const accountMenu = document.querySelector("#account-menu");
+const accountMenuLinks = Array.from(accountMenu.querySelectorAll("[data-account-menu-role]"));
+const accountViewLink = document.querySelector("#account-view-link");
 let isPasswordRecovery = false;
+let currentSession = null;
+let currentRole = null;
 
 function setStatus(message, isError = false) {
   accountStatus.textContent = message;
@@ -33,7 +38,48 @@ function reportAuthError(context, error) {
   setStatus(error.message || "No se pudo completar la solicitud. Inténtalo de nuevo.", true);
 }
 
+function closeAccountMenu() {
+  accountMenu.hidden = true;
+  accountMenuToggle.setAttribute("aria-expanded", "false");
+}
+
+function setAccountMenuRole(role) {
+  accountMenuLinks.forEach((link) => {
+    link.hidden = link.dataset.accountMenuRole !== "all" && link.dataset.accountMenuRole !== role;
+  });
+}
+
+accountMenuToggle.addEventListener("click", () => {
+  if (!currentSession || !currentRole) {
+    accountViewLink.click();
+    return;
+  }
+
+  const shouldOpen = accountMenu.hidden;
+  accountMenu.hidden = !shouldOpen;
+  accountMenuToggle.setAttribute("aria-expanded", String(shouldOpen));
+});
+
+accountMenu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) closeAccountMenu();
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".account-menu-container")) closeAccountMenu();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !accountMenu.hidden) {
+    closeAccountMenu();
+    accountMenuToggle.focus();
+  }
+});
+
 async function showSession(session) {
+  currentSession = session;
+  currentRole = null;
+  setAccountMenuRole(null);
+  closeAccountMenu();
   accountForms.hidden = Boolean(session) || isPasswordRecovery;
   accountSession.hidden = !session || isPasswordRecovery;
   passwordUpdateForm.hidden = !isPasswordRecovery;
@@ -66,12 +112,15 @@ async function showSession(session) {
       return;
     }
 
+    currentRole = profile.role;
+    setAccountMenuRole(currentRole);
     accountRole.textContent = profile.role === "admin"
       ? "Rol: administradora"
       : "Rol: visitante";
     setStatus("Sesión iniciada correctamente.");
   } catch (error) {
     console.error("No se pudo cargar el perfil de Supabase.", error);
+    setAccountMenuRole(null);
     accountRole.textContent = "No se pudieron consultar los permisos.";
     setStatus("Revisa la configuración de la tabla y las políticas de seguridad en Supabase.", true);
   }

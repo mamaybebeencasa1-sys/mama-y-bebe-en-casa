@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=visitor-counter-1">
+  <link rel="stylesheet" href="styles.css?v=appointments-1">
 </head>
 <body>
   <aside class="visitor-counter" id="visitor-counter" aria-label="Contador de visitantes">
@@ -21,10 +21,20 @@
   </aside>
   <p class="visitor-welcome" id="visitor-welcome" role="status" aria-live="polite" hidden></p>
 
-  <main class="app-shell">
-    <a class="sources-button account-corner-button" href="#cuenta" data-view="cuenta">
+  <div class="account-menu-container">
+    <button class="sources-button account-corner-button" id="account-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu">
       Mi cuenta
-    </a>
+    </button>
+    <nav class="account-dropdown" id="account-menu" aria-label="Opciones de Mi cuenta" hidden>
+      <a href="#cuenta" data-view="cuenta" data-account-menu-role="admin" hidden>Administrar materiales publicados</a>
+      <a href="#admin-citas" data-view="admin-citas" data-account-menu-role="admin" hidden>Citas programadas</a>
+      <a href="#agendar-cita" data-view="agendar-cita" data-account-menu-role="user" hidden>Agendar cita</a>
+      <a href="#cuenta" data-view="cuenta" data-account-menu-role="all" hidden>Mi perfil y cerrar sesión</a>
+    </nav>
+  </div>
+
+  <main class="app-shell">
+    <a id="account-view-link" href="#cuenta" data-view="cuenta" hidden tabindex="-1" aria-hidden="true"></a>
 
     <header class="hero">
       <div class="brand-mark" aria-hidden="true">
@@ -2686,6 +2696,44 @@
       <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="guide" id="agendar-cita">
+      <div class="section-heading">
+        <p class="eyebrow">Atención con cita</p>
+        <h2>Agendar cita</h2>
+        <p>Envía una solicitud con la fecha y hora que prefieras. La cita queda pendiente hasta que la administradora la confirme.</p>
+      </div>
+      <p id="appointment-booking-access" class="account-status" role="status" aria-live="polite">Inicia sesión con una cuenta de visitante para solicitar una cita.</p>
+      <div id="appointment-booking-content" hidden>
+        <form id="appointment-form" class="account-form appointment-form">
+          <label for="appointment-name">Nombre</label>
+          <input id="appointment-name" name="visitor_name" type="text" maxlength="100" autocomplete="name" required>
+          <label for="appointment-phone">Teléfono o WhatsApp</label>
+          <input id="appointment-phone" name="contact_phone" type="tel" minlength="7" maxlength="25" autocomplete="tel" required>
+          <label for="appointment-requested-at">Fecha y hora preferida</label>
+          <input id="appointment-requested-at" name="requested_at" type="datetime-local" required>
+          <p class="small-note">La fecha y hora se interpretan en horario de Huixtla, Chiapas. No incluyas información médica en la solicitud.</p>
+          <button id="appointment-submit" type="submit">Enviar solicitud</button>
+          <p id="appointment-form-status" class="account-status" role="status" aria-live="polite"></p>
+        </form>
+        <h3 class="appointment-list-heading">Mis solicitudes</h3>
+        <p id="user-appointments-status" class="account-status" role="status" aria-live="polite"></p>
+        <div id="user-appointments-list" class="resource-list"></div>
+      </div>
+    </section>
+
+    <section class="guide" id="admin-citas">
+      <div class="section-heading">
+        <p class="eyebrow">Administración</p>
+        <h2>Citas programadas</h2>
+        <p>Los horarios se muestran en hora de Huixtla, Chiapas. Revisa disponibilidad antes de confirmar; la solicitud no reserva el horario.</p>
+      </div>
+      <p id="admin-appointments-access" class="account-status" role="status" aria-live="polite">Esta sección es solo para cuentas administradoras.</p>
+      <div id="admin-appointments-content" hidden>
+        <p id="admin-appointments-status" class="account-status" role="status" aria-live="polite"></p>
+        <div id="admin-appointments-list" class="resource-list"></div>
+      </div>
+    </section>
+
     <section class="guide" id="materiales-nuevos">
       <div class="section-heading">
         <p class="eyebrow">Recursos de la comunidad</p>
@@ -2699,9 +2747,10 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="script.js?v=admin-1"></script>
-  <script type="module" src="supabase-auth.js?v=admin-1"></script>
-  <script type="module" src="content-admin.js?v=admin-1"></script>
-  <script type="module" src="visitor-counter.js?v=visitor-counter-1"></script>
+  <script src="script.js?v=appointments-1"></script>
+  <script type="module" src="supabase-auth.js?v=appointments-1"></script>
+  <script type="module" src="content-admin.js?v=appointments-1"></script>
+  <script type="module" src="visitor-counter.js?v=appointments-1"></script>
+  <script type="module" src="appointments.js?v=appointments-1"></script>
 </body>
 </html>

@@ -232,7 +232,9 @@ const viewSectionIds = {
   bebe: ["cuidados-recien-nacido-casa", "sueno-seguro", "senales-alarma-bebe"],
   fuentes: ["referencias"],
   creadores: ["creadores"],
-  cuenta: ["cuenta"]
+  cuenta: ["cuenta"],
+  "admin-citas": ["admin-citas"],
+  "agendar-cita": ["agendar-cita"]
 };
 
 const menuSectionIds = {

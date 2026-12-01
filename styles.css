@@ -41,7 +41,55 @@ body {
   flex-direction: column;
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 34px 0 48px;
+  padding: 80px 0 48px;
+}
+
+.account-menu-container {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 35;
+}
+
+.account-menu-container > .account-corner-button {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  gap: 2px;
+  width: min(280px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--rose-200);
+  border-radius: 14px;
+  background: rgba(255, 252, 253, 0.98);
+  box-shadow: var(--shadow);
+}
+
+.account-dropdown[hidden] {
+  display: none;
+}
+
+.account-dropdown a {
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: var(--rose-900);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.account-dropdown a:hover,
+.account-dropdown a:focus-visible {
+  background: var(--rose-100);
+}
+
+.account-dropdown a:focus-visible {
+  outline: 3px solid var(--rose-300);
+  outline-offset: 1px;
 }
 
 .visitor-counter {
@@ -383,15 +431,6 @@ body {
   display: none;
 }
 
-.app-shell.content-view > .account-corner-button {
-  display: none;
-}
-
-.app-shell > .account-corner-button {
-  align-self: flex-start;
-  margin: 0 0 18px;
-}
-
 .home-resource-links {
   display: flex;
   flex-wrap: wrap;
@@ -450,6 +489,10 @@ body {
   font: 800 15px/1.2 "Nunito", sans-serif;
   cursor: pointer;
   box-shadow: 0 4px 14px rgb(81 41 57 / 14%);
+}
+
+.app-shell.content-view > .home-return-button {
+  top: 70px;
 }
 
 .app-shell:not(.content-view) > .home-return-button {
@@ -774,7 +817,7 @@ body {
 
 .guide,
 .content-section {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 124px;
   margin-top: 24px;
   padding: clamp(22px, 4vw, 42px);
   border: 1px solid rgba(185, 78, 117, 0.11);
@@ -990,6 +1033,52 @@ body {
   background: var(--rose-700);
   font: 800 14px "Nunito", sans-serif;
   cursor: pointer;
+}
+
+.appointment-form {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.appointment-form .small-note {
+  margin: 0;
+}
+
+.appointment-list-heading {
+  margin: 24px 0 12px;
+  color: var(--rose-900);
+}
+
+.appointment-status-control {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.appointment-status-control select {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--rose-300);
+  border-radius: 10px;
+  color: var(--text);
+  background: white;
+  font: inherit;
+}
+
+.appointment-status-control button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--rose-700);
+  font: 800 14px "Nunito", sans-serif;
+  cursor: pointer;
+}
+
+.appointment-status-control button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .section-heading h2 {
@@ -1606,7 +1695,21 @@ body {
 @media (max-width: 560px) {
   .app-shell {
     width: min(100% - 22px, 1120px);
-    padding-top: 22px;
+    padding-top: 68px;
+  }
+
+  .account-menu-container {
+    top: 10px;
+    left: 10px;
+  }
+
+  .account-dropdown {
+    width: min(280px, calc(100vw - 20px));
+  }
+
+  .app-shell.content-view > .home-return-button {
+    top: 58px;
+    left: 10px;
   }
 
   .visitor-counter {
