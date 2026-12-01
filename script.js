@@ -464,6 +464,14 @@ if (routeButton && routeStatus) {
       return;
     }
 
+    const routeWindow = window.open("about:blank", "_blank");
+    if (!routeWindow) {
+      routeStatus.textContent = "El navegador bloqueó la nueva pestaña. Permite las ventanas emergentes e inténtalo de nuevo.";
+      routeStatus.hidden = false;
+      return;
+    }
+    routeWindow.opener = null;
+
     routeButton.disabled = true;
     routeStatus.textContent = "Obteniendo tu ubicación...";
     routeStatus.hidden = false;
@@ -473,10 +481,11 @@ if (routeButton && routeStatus) {
         const { latitude, longitude } = position.coords;
         const routeUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=Hospital+General+Huixtla+Chiapas&travelmode=driving`;
         routeButton.disabled = false;
-        window.open(routeUrl, "_blank", "noopener");
+        routeWindow.location.replace(routeUrl);
         routeStatus.hidden = true;
       },
       (error) => {
+        routeWindow.close();
         routeButton.disabled = false;
         routeStatus.textContent = error.code === error.PERMISSION_DENIED
           ? "Debes permitir el acceso a tu ubicación para calcular la ruta."
