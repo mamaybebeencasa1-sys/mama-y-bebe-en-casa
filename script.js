@@ -231,7 +231,8 @@ const viewSectionIds = {
   cesarea: ["herida-cesarea", "herida-cesarea-infografia"],
   bebe: ["cuidados-recien-nacido-casa", "sueno-seguro", "senales-alarma-bebe"],
   fuentes: ["referencias"],
-  creadores: ["creadores"]
+  creadores: ["creadores"],
+  cuenta: ["cuenta"]
 };
 
 const menuSectionIds = {

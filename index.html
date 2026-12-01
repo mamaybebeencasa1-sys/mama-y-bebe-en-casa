@@ -112,6 +112,10 @@
       <a class="sources-button" href="#referencias" data-view="fuentes">
         Fuentes de información
       </a>
+
+      <a class="sources-button" href="#cuenta" data-view="cuenta">
+        Mi cuenta
+      </a>
     </div>
 
     <button class="home-return-button" type="button" id="home-return">
@@ -2592,10 +2596,55 @@
         Tovilla Marroquín María Rubicela, Vázquez Velázquez Viridiana, Zamorano Sánchez Roxana Noemí.
       </p>
     </section>
+
+    <section class="guide account-section" id="cuenta">
+      <div class="section-heading">
+        <p class="eyebrow">Acceso personal</p>
+        <h2>Mi cuenta</h2>
+        <p>Regístrate o inicia sesión. No compartas información médica ni datos sensibles en esta página.</p>
+      </div>
+
+      <div id="account-forms" class="account-grid">
+        <form id="account-login-form" class="account-form">
+          <h3>Iniciar sesión</h3>
+          <label for="login-email">Correo electrónico</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required>
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit">Iniciar sesión</button>
+          <button id="reset-password" class="account-secondary-button" type="button">Olvidé mi contraseña</button>
+        </form>
+
+        <form id="account-signup-form" class="account-form">
+          <h3>Crear cuenta</h3>
+          <label for="signup-email">Correo electrónico</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" required>
+          <label for="signup-password">Contraseña (mínimo 8 caracteres)</label>
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="submit">Crear cuenta</button>
+        </form>
+      </div>
+
+      <div id="account-session" class="account-session" hidden>
+        <p>Sesión iniciada con <strong id="account-session-email"></strong></p>
+        <p id="account-session-role"></p>
+        <button id="account-signout" type="button">Cerrar sesión</button>
+      </div>
+
+      <form id="account-password-update-form" class="account-form" hidden>
+        <h3>Crear una nueva contraseña</h3>
+        <label for="new-password">Nueva contraseña (mínimo 8 caracteres)</label>
+        <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <button type="submit">Guardar contraseña</button>
+      </form>
+
+      <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
+    </section>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
+  <script type="module" src="supabase-auth.js"></script>
 </body>
 </html>
