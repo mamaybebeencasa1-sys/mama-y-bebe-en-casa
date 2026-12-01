@@ -51,7 +51,35 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
 const appShell = document.querySelector(".app-shell");
 const homeReturnButton = document.querySelector("#home-return");
+const accountMenuContainer = document.querySelector(".account-menu-container");
+const accountDropdown = document.querySelector("#account-menu");
 const contentSections = Array.from(document.querySelectorAll(".app-shell > section:not(.presentation)"));
+let previousScrollY = window.scrollY;
+let scrollUpdatePending = false;
+
+function updateScrollControlVisibility() {
+  scrollUpdatePending = false;
+  const currentScrollY = window.scrollY;
+  const scrollDelta = currentScrollY - previousScrollY;
+  const activeElement = document.activeElement;
+  const keyboardControlFocus = activeElement
+    && activeElement.matches(":focus-visible")
+    && (accountMenuContainer.contains(activeElement) || activeElement === homeReturnButton);
+
+  if (currentScrollY <= 48 || scrollDelta < -4 || !accountDropdown.hidden || keyboardControlFocus) {
+    document.body.classList.remove("scroll-controls-hidden");
+  } else if (scrollDelta > 4) {
+    document.body.classList.add("scroll-controls-hidden");
+  }
+
+  previousScrollY = currentScrollY;
+}
+
+window.addEventListener("scroll", () => {
+  if (scrollUpdatePending) return;
+  scrollUpdatePending = true;
+  window.requestAnimationFrame(updateScrollControlVisibility);
+}, { passive: true });
 
 function refreshImageParallax() {
   if (window.ScrollTrigger) {

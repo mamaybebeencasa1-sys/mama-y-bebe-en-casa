@@ -490,6 +490,20 @@ body {
   box-shadow: 0 4px 14px rgb(81 41 57 / 14%);
 }
 
+.account-menu-container,
+.home-return-button {
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+
+body.scroll-controls-hidden .account-menu-container,
+body.scroll-controls-hidden .home-return-button {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(-100% - 24px));
+  transition-delay: 0s, 0s, 180ms;
+}
+
 .app-shell.content-view > .home-return-button {
   top: 70px;
 }
@@ -1660,6 +1674,11 @@ body {
   .slide-control-button {
     animation: none;
     background-position: 50% 50%;
+  }
+
+  .account-menu-container,
+  .home-return-button {
+    transition: none;
   }
 }
 
