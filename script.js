@@ -251,6 +251,7 @@ const menuSectionIds = {
   "movilidad-actividades": ["movilidad-actividades", "movilidad-actividades-infografia"],
   "alimentacion-hidratacion": ["alimentacion-hidratacion", "alimentacion-hidratacion-infografia"],
   "bienestar-emocional": ["bienestar-emocional", "bienestar-emocional-infografia"],
+  "materiales-nuevos": ["materiales-nuevos"],
   "como-amamantar": ["como-amamantar", "como-amamantar-recursos"],
   "dificultades-lactancia": ["dificultades-lactancia", "dificultades-lactancia-infografia"],
   "extraccion-conservacion-leche": [

@@ -57,6 +57,7 @@
               <a href="#movilidad-actividades">Movilidad y actividades cotidianas</a>
               <a href="#alimentacion-hidratacion">Alimentación e hidratación</a>
               <a href="#bienestar-emocional">Bienestar emocional</a>
+              <a href="#materiales-nuevos">Materiales nuevos</a>
             </div>
           </div>
           <div class="dropdown-category">
@@ -2631,6 +2632,39 @@
         <button id="account-signout" type="button">Cerrar sesión</button>
       </div>
 
+      <div id="admin-resource-panel" class="admin-panel" hidden>
+        <h3>Administrar materiales publicados</h3>
+        <p>Los cambios se publican inmediatamente. No incluyas información médica personal.</p>
+        <form id="resource-form" class="account-form">
+          <h4 id="resource-form-heading">Agregar material</h4>
+          <label for="resource-title">Título</label>
+          <input id="resource-title" name="title" type="text" maxlength="120" required>
+          <label for="resource-content">Información</label>
+          <textarea id="resource-content" name="content" rows="6" maxlength="5000" required></textarea>
+          <label for="resource-image">Imagen (JPEG, PNG o WebP; máximo 20 MB)</label>
+          <input id="resource-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+          <div id="current-image-tools" class="current-file-tools" hidden>
+            <a id="current-image-link" target="_blank" rel="noopener">Ver imagen actual</a>
+            <label><input id="remove-image" type="checkbox"> Quitar imagen actual</label>
+          </div>
+          <label for="resource-pdf">Documento PDF (máximo 20 MB)</label>
+          <input id="resource-pdf" name="pdf" type="file" accept="application/pdf">
+          <div id="current-pdf-tools" class="current-file-tools" hidden>
+            <a id="current-pdf-link" target="_blank" rel="noopener">Ver PDF actual</a>
+            <label><input id="remove-pdf" type="checkbox"> Quitar PDF actual</label>
+          </div>
+          <label for="resource-video">Enlace de YouTube (opcional)</label>
+          <input id="resource-video" name="video" type="url" placeholder="https://youtu.be/..." autocomplete="url">
+          <div class="resource-form-actions">
+            <button id="resource-save" type="submit">Publicar material</button>
+            <button id="resource-cancel-edit" class="account-secondary-button" type="button" hidden>Cancelar edición</button>
+          </div>
+          <p id="resource-admin-status" class="account-status" role="status" aria-live="polite"></p>
+        </form>
+        <h4>Editar un material existente</h4>
+        <div id="admin-resource-list" class="resource-list"></div>
+      </div>
+
       <form id="account-password-update-form" class="account-form" hidden>
         <h3>Crear una nueva contraseña</h3>
         <label for="new-password">Nueva contraseña (mínimo 8 caracteres)</label>
@@ -2640,11 +2674,22 @@
 
       <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
     </section>
+
+    <section class="guide" id="materiales-nuevos">
+      <div class="section-heading">
+        <p class="eyebrow">Recursos de la comunidad</p>
+        <h2>Materiales nuevos</h2>
+        <p>Materiales adicionales publicados por el equipo de la página.</p>
+      </div>
+      <p id="public-resource-status" class="account-status" role="status" aria-live="polite">Cargando materiales...</p>
+      <div id="public-resource-list" class="resource-list"></div>
+    </section>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
   <script type="module" src="supabase-auth.js"></script>
+  <script type="module" src="content-admin.js"></script>
 </body>
 </html>

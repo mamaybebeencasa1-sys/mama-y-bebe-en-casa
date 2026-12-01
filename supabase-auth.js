@@ -2,7 +2,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const supabaseUrl = "https://ffnwbauizbxrmcdwnyhk.supabase.co";
 const supabasePublishableKey = "sb_publishable_az772aRShe1oVzlHq-hDSQ_5UrdDkiE";
-const supabase = createClient(supabaseUrl, supabasePublishableKey);
+export const supabase = createClient(supabaseUrl, supabasePublishableKey);
 
 const loginForm = document.querySelector("#account-login-form");
 const signupForm = document.querySelector("#account-signup-form");

@@ -14,6 +14,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   min-height: 100%;
   background: #fff7fa;
@@ -791,6 +795,130 @@ body {
 
 .account-status[data-error="true"] {
   color: #a32143;
+}
+
+.admin-panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid rgba(185, 78, 117, 0.2);
+  border-radius: 20px;
+  background: #fff7fa;
+}
+
+.admin-panel h3,
+.admin-panel h4 {
+  margin: 0;
+  color: var(--rose-900);
+}
+
+.admin-panel > p {
+  margin: 0;
+}
+
+.account-form textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 10px 12px;
+  border: 1px solid var(--rose-300);
+  border-radius: 10px;
+  color: var(--text);
+  background: white;
+  font: inherit;
+  resize: vertical;
+}
+
+.account-form textarea:focus-visible,
+.account-form input[type="file"]:focus-visible,
+.account-form input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--rose-200);
+  outline-offset: 2px;
+}
+
+.current-file-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.current-file-tools a,
+.resource-card a {
+  color: var(--rose-700);
+  font-weight: 800;
+}
+
+.current-file-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resource-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.resource-form-actions .account-secondary-button {
+  color: var(--rose-900);
+  background: transparent;
+  text-decoration: underline;
+}
+
+.resource-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.resource-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(185, 78, 117, 0.16);
+  border-radius: 16px;
+  background: white;
+}
+
+.resource-card h3 {
+  margin: 0;
+  color: var(--rose-900);
+}
+
+.resource-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.resource-card img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff7fa;
+}
+
+.resource-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.resource-card-actions button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--rose-700);
+  font: 800 14px "Nunito", sans-serif;
+  cursor: pointer;
 }
 
 .section-heading h2 {
