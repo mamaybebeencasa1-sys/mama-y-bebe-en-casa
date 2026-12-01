@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b94e75">
+  <title>Mamá y bebé en casa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M24 42C19 36 8 31 8 19.5C8 13.7 12.1 9.5 17.5 9.5C21 9.5 23.3 11.4 24 13.2C24.7 11.4 27 9.5 30.5 9.5C35.9 9.5 40 13.7 40 19.5C40 31 29 36 24 42Z"/>
+          <circle cx="24" cy="20" r="4"/>
+        </svg>
+      </div>
+      <h1>Mamá y bebé en casa</h1>
+      <p>Acompañamiento para cuidar a mamá y a su bebé.</p>
+    </header>
+
+    <nav class="menu" aria-label="Menú principal">
+      <div class="menu-item menu-dropdown">
+        <button class="menu-button dropdown-button" type="button" aria-expanded="false" aria-controls="main-options">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </span>
+          <span>Menú principal</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </button>
+        <div class="dropdown-options" id="main-options">
+          <div class="dropdown-category">
+            <button class="dropdown-category-button" type="button" aria-expanded="false" aria-controls="postpartum-care-options">
+              <span>Atención y cuidados después del parto</span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+            </button>
+            <div class="dropdown-suboptions" id="postpartum-care-options">
+              <a href="#como-llegar">Cómo llegar al hospital</a>
+              <a href="#signos-alarma-madre">Señales de alarma en la madre</a>
+              <a href="#recuperacion-parto-vaginal">Recuperación después del parto vaginal</a>
+              <a href="#herida-cesarea">Herida de cesárea</a>
+              <a href="#episiotomia-desgarro">Episiotomía o desgarro</a>
+            </div>
+          </div>
+          <div class="dropdown-category">
+            <button class="dropdown-category-button" type="button" aria-expanded="false" aria-controls="recovery-wellbeing-options">
+              <span>Recuperación y bienestar de la mamá</span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+            </button>
+            <div class="dropdown-suboptions" id="recovery-wellbeing-options">
+              <a href="#cambios-puerperio">Cambios habituales en el puerperio</a>
+              <a href="#dolor-indicaciones-alta">Dolor e indicaciones de alta</a>
+              <a href="#movilidad-actividades">Movilidad y actividades cotidianas</a>
+              <a href="#alimentacion-hidratacion">Alimentación e hidratación</a>
+              <a href="#bienestar-emocional">Bienestar emocional</a>
+            </div>
+          </div>
+          <div class="dropdown-category">
+            <button class="dropdown-category-button" type="button" aria-expanded="false" aria-controls="lactation-followup-options">
+              <span>Lactancia y seguimiento de la mamá</span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+            </button>
+            <div class="dropdown-suboptions" id="lactation-followup-options">
+              <a href="#como-amamantar">Cómo amamantar</a>
+              <a href="#dificultades-lactancia">Dificultades de lactancia</a>
+              <a href="#extraccion-conservacion-leche">Extracción y conservación de leche</a>
+              <a href="#revision-posnatal">Revisión posnatal</a>
+              <a href="#anticoncepcion-salud-sexual">Anticoncepción y salud sexual</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="menu-button" href="#recuperacion-parto-vaginal" data-view="vaginal">
+        <span class="button-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21C8.7 18.1 5 15.5 5 10.8C5 8 7 6 9.7 6C11.1 6 12 7 12 7S12.9 6 14.3 6C17 6 19 8 19 10.8C19 15.5 15.3 18.1 12 21Z"/></svg>
+        </span>
+        <span>Tuve un parto vaginal</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <a class="menu-button" href="#herida-cesarea" data-view="cesarea">
+        <span class="button-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21C8.7 18.1 5 15.5 5 10.8C5 8 7 6 9.7 6C11.1 6 12 7 12 7S12.9 6 14.3 6C17 6 19 8 19 10.8C19 15.5 15.3 18.1 12 21Z"/><path d="M8 12h8"/></svg>
+        </span>
+        <span>Tuve una cesárea</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <a class="menu-button" href="#cuidados-recien-nacido-casa" data-view="bebe">
+        <span class="button-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 15c1.7 1.3 4.3 1.3 6 0"/></svg>
+        </span>
+        <span>Quiero consultar los cuidados de mi bebé</span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <section class="presentation" aria-label="Presentación">
+      <img src="imagenes/portada.png" alt="Mamá sosteniendo a su bebé">
+    </section>
+
+    <div class="home-resource-links">
+      <a class="sources-button" href="#creadores" data-view="creadores">
+        Creadores
+      </a>
+
+      <a class="sources-button" href="#referencias" data-view="fuentes">
+        Fuentes de información
+      </a>
+    </div>
+
+    <button class="home-return-button" type="button" id="home-return">
+      ← Volver a la página principal
+    </button>
+
+    <section class="guide" id="necesito-atencion">
+      <div class="section-heading">
+        <p class="eyebrow">Huixtla, Chiapas</p>
+        <h2>¿Cómo llegar y pedir ayuda?</h2>
+        <p>Información práctica para embarazadas, madres y familias.</p>
+      </div>
+
+      <figure class="document-image">
+        <img src="tema%201/imagenes%20extraidas/image1.jpg" alt="Embarazada acompañada por una enfermera y atención de la salud materna">
+      </figure>
+
+      <div class="objective-card">
+        <h3>Objetivo educativo</h3>
+        <p>Orientar de manera sencilla a las mujeres embarazadas, madres, acompañantes y familias para ubicar los servicios de salud de Huixtla, reconocer cuándo buscar atención y saber qué información comunicar al solicitar ayuda.</p>
+      </div>
+
+      <h3 class="subsection-title">1. ¿A dónde acudir en Huixtla?</h3>
+      <div class="table-wrap" role="region" aria-label="Unidades de atención en Huixtla">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Unidad</th>
+              <th scope="col">Ubicación y orientación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Centro de Salud Urbano Huixtla</strong></td>
+              <td>Calle Jehne Queirazazza/Queirazazza, colonia Huixtla Centro, C.P. 30640. Está junto al Hospital General. El horario de consulta externa es de lunes a viernes, de 08:00 a 20:30, y sábados y domingos, de 08:00 a 20:00. Confirma los horarios antes de acudir.</td>
+            </tr>
+            <tr>
+              <td><strong>Hospital General Huixtla</strong></td>
+              <td>Carretera Huixtla–Motozintla km 1, s/n, colonia 2 de Octubre, C.P. 30640. Para urgencias obstétricas o del recién nacido, acude o pide traslado urgente.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-banner">
+        <strong>¿Necesitas ayuda urgente?</strong>
+        <span>No esperes a que abra una consulta programada. Acude a urgencias o llama al <a href="tel:911">911</a>.</span>
+      </div>
+
+      <div class="how-to-arrive" id="como-llegar">
+        <h3 class="subsection-title">Cómo llegar y pedir ayuda</h3>
+        <ul>
+          <li>Guarda en tu teléfono el nombre y ubicación de ambas unidades y comparte la ubicación con una persona de confianza.</li>
+          <li>El Centro de Salud Urbano Huixtla está a un costado del Hospital General; al llegar a la zona, pregunta por el acceso de consulta o urgencias.</li>
+          <li>En una urgencia, no esperes a que abra una consulta programada: solicita ayuda inmediata, acude al servicio de urgencias o llama al 911 si necesitas transporte de emergencia.</li>
+          <li>Explica claramente: nombre, edad, semanas de embarazo o edad del bebé, síntomas, cuándo comenzaron, antecedentes importantes y ubicación exacta.</li>
+          <li>Si es posible, lleva identificación, cartilla de embarazo o del bebé, estudios, medicamentos que utilices y contacto de familiares; no retrases la atención por reunir documentos.</li>
+        </ul>
+        <div class="route-actions">
+          <a class="primary-link" href="https://www.google.com/maps/search/?api=1&query=Hospital+General+Huixtla+Chiapas" target="_blank" rel="noopener">Ubicación del Hospital</a>
+          <a class="secondary-link" href="https://www.google.com/maps/search/?api=1&query=Centro+de+Salud+Urbano+Huixtla+Chiapas" target="_blank" rel="noopener">Ubicación del Centro de Salud</a>
+          <button class="route-button" id="calculate-route" type="button">Calcular ruta desde mi ubicación</button>
+          <p class="route-status" id="route-status" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="cuidados-mama">
+      <div class="section-heading">
+        <p class="eyebrow">Cuidados de mamá</p>
+        <h2>Señales de alarma</h2>
+      </div>
+      <div class="alarm-grid">
+        <article class="alarm-card">
+          <h3>Durante el embarazo</h3>
+          <ul>
+            <li>Sangrado vaginal o salida de líquido.</li>
+            <li>Dolor intenso o dolor de cabeza fuerte y persistente.</li>
+            <li>Visión borrosa, luces o convulsiones.</li>
+            <li>Dificultad para respirar o desmayo.</li>
+            <li>Fiebre o disminución importante de los movimientos del bebé.</li>
+          </ul>
+        </article>
+        <article class="alarm-card">
+          <h3>Después del parto</h3>
+          <ul>
+            <li>Sangrado abundante.</li>
+            <li>Fiebre o dolor de cabeza intenso.</li>
+            <li>Alteraciones de la visión.</li>
+            <li>Dificultad para respirar, dolor intenso o convulsiones.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="urgent-action">
+        <strong>Qué hacer:</strong>
+        <p>No te automediques ni esperes a que los síntomas desaparezcan. Solicita apoyo y acude a urgencias. Si la situación es grave o no hay transporte seguro, llama al 911.</p>
+      </div>
+
+    </section>
+
+    <section class="content-section" id="cuidados-bebe">
+      <div class="section-heading">
+        <p class="eyebrow">Atención inmediata</p>
+        <h2>Cuidados del bebé recién nacido</h2>
+      </div>
+      <div class="baby-alert">
+        <p>Acude urgentemente si tu bebé presenta:</p>
+        <ul>
+          <li>Dificultad para respirar.</li>
+          <li>No puede alimentarse o está muy decaído.</li>
+          <li>Fiebre o temperatura muy baja.</li>
+          <li>Convulsiones.</li>
+          <li>Coloración azulada o amarilla que se intensifica.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section video-section">
+      <div class="section-heading">
+        <p class="eyebrow">Video educativo</p>
+        <h2>Cómo pedir ayuda en Huixtla</h2>
+      </div>
+      <div class="youtube-window">
+        <iframe
+          src="https://www.youtube.com/embed/bovdrDQzlt8"
+          title="Video Cómo llegar al hospital de Huixtla"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtube.com/shorts/bovdrDQzlt8?feature=share" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section">
+      <div class="section-heading">
+        <p class="eyebrow">Propuesta visual</p>
+        <h2>Material educativo</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%201/infografia-tema-1.jpeg" alt="Infografía Cómo llegar al Hospital General de Huixtla en caso de embarazo">
+      </figure>
+      <a class="download-button" href="tema%201/triptico-tema-1.pdf" download="Triptico-tema-1-Huixtla.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF del tríptico
+      </a>
+      <a class="secondary-resource" href="tema%201/triptico-tema-1.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="content-section" id="preguntas-guia-materna">
+      <div class="section-heading">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿A dónde voy si tengo una señal de alarma durante el embarazo?</summary>
+          <p>Busca atención urgente en el Hospital General o el servicio de urgencias más cercano; llama al 911 si necesitas ayuda para trasladarte.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿El Centro de Salud está cerca del Hospital General?</summary>
+          <p>El directorio oficial indica que está a un costado del Hospital General Huixtla.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Qué debo llevar?</summary>
+          <p>Cartilla, identificación, estudios y lista de medicamentos si los tienes; no retrases la atención por buscarlos.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide topic-two" id="signos-alarma-madre">
+      <div class="section-heading">
+        <h2>Signos de alarma en la madre</h2>
+        <p>¿Cómo reconocerlos y dónde acudir?</p>
+      </div>
+
+      <figure class="document-image">
+        <img src="tema%202/imagenes%20extraidas/image1.jpg" alt="Embarazada atendida por una enfermera y acompañada por otra madre con su bebé">
+      </figure>
+
+      <div class="objective-card">
+        <h3>Material educativo</h3>
+        <p>Información para mujeres embarazadas, madres y sus redes de apoyo.</p>
+      </div>
+
+      <h3 class="subsection-title">1. ¿Qué son los signos de alarma en la madre?</h3>
+      <p>Son síntomas o cambios que pueden indicar una complicación durante el embarazo, el parto o después del nacimiento. Reconocerlos a tiempo y buscar atención médica inmediata puede ayudar a proteger la salud y la vida de la madre y del bebé. No es necesario esperar a que los síntomas empeoren.</p>
+
+      <h3 class="subsection-title">2. Signos de alarma durante el embarazo</h3>
+      <div class="table-wrap" role="region" aria-label="Signos de alarma durante el embarazo">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Signo de alarma</th>
+              <th scope="col">Qué significa o qué hacer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Sangrado vaginal</strong></td><td>Cualquier sangrado debe ser valorado de inmediato.</td></tr>
+            <tr><td><strong>Salida de líquido por la vagina</strong></td><td>Puede indicar ruptura de membranas; acudir a valoración.</td></tr>
+            <tr><td><strong>Dolor de cabeza intenso o persistente</strong></td><td>Especialmente si se acompaña de visión borrosa o luces.</td></tr>
+            <tr><td><strong>Visión borrosa, lucecitas o zumbidos</strong></td><td>Puede relacionarse con alteraciones de la presión arterial.</td></tr>
+            <tr><td><strong>Hinchazón repentina de cara o manos</strong></td><td>Sobre todo si se acompaña de dolor de cabeza.</td></tr>
+            <tr><td><strong>Dolor intenso en abdomen o boca del estómago</strong></td><td>No debe ignorarse.</td></tr>
+            <tr><td><strong>Fiebre o escalofríos</strong></td><td>Puede ser señal de infección.</td></tr>
+            <tr><td><strong>Disminución o ausencia de movimientos del bebé</strong></td><td>Buscar atención obstétrica sin demora.</td></tr>
+            <tr><td><strong>Contracciones antes de la fecha esperada o dolor regular</strong></td><td>Solicitar valoración, especialmente si son frecuentes.</td></tr>
+            <tr><td><strong>Dolor o ardor al orinar, o presencia de sangre en la orina</strong></td><td>Puede indicar infección urinaria.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsection-title">3. Signos de alarma después del parto</h3>
+      <p>El puerperio comprende aproximadamente las primeras seis semanas después del nacimiento. Aunque el bebé ya nació, pueden presentarse complicaciones y es importante continuar con vigilancia.</p>
+      <div class="alarm-grid">
+        <article class="alarm-card">
+          <ul>
+            <li>Sangrado vaginal abundante, mayor que una menstruación o acompañado de coágulos grandes.</li>
+            <li>Fiebre de 38 °C o más, escalofríos o malestar intenso.</li>
+            <li>Loquios o secreción vaginal con mal olor.</li>
+            <li>Dolor de cabeza constante, visión borrosa, luces o zumbidos.</li>
+            <li>Dolor abdominal intenso.</li>
+          </ul>
+        </article>
+        <article class="alarm-card">
+          <ul>
+            <li>Herida de cesárea o perineal con enrojecimiento, hinchazón, dolor intenso o salida de líquido.</li>
+            <li>Dolor e hinchazón en una pierna, especialmente en un solo lado.</li>
+            <li>Dolor, enrojecimiento, calor o fiebre en una mama.</li>
+            <li>Dolor o ardor al orinar.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">4. ¿Qué hacer y dónde acudir?</h3>
+      <div class="urgent-action">
+        <p>Acude inmediatamente a urgencias obstétricas o al hospital más cercano ante cualquiera de estos signos.</p>
+      </div>
+      <ul>
+        <li>Si el síntoma es intenso, la madre se desmaya, tiene convulsiones, dificultad para respirar o se encuentra muy debilitada, llama al servicio local de emergencias.</li>
+        <li>No conduzcas si te sientes mal; pide apoyo a un familiar, acompañante o persona de confianza.</li>
+        <li>No esperes a la siguiente consulta ni te automediques.</li>
+        <li>Comunica al personal de salud el síntoma, cuándo comenzó, qué tan intenso es y si hay otros síntomas.</li>
+        <li>Ten a la mano identificación, carnet prenatal y documentos si están disponibles; no retrases la atención por buscarlos.</li>
+      </ul>
+
+      <h3 class="subsection-title">5. Acciones preventivas y educativas</h3>
+      <ol>
+        <li>Asistir a todas las consultas prenatales y de seguimiento posparto.</li>
+        <li>Conocer los signos de alarma y compartirlos con pareja, familiares y acompañantes.</li>
+        <li>Seguir las indicaciones del personal de salud y evitar medicamentos sin orientación.</li>
+        <li>Preparar con anticipación un plan de traslado y acompañamiento para acudir a urgencias.</li>
+        <li>Registrar dudas y cambios de salud para comentarlos, sin retrasar la atención ante una alarma.</li>
+      </ol>
+
+      <h3 class="subsection-title">6. Signos de alarma en la madre: reconocer y actuar a tiempo</h3>
+      <div class="youtube-window">
+        <iframe
+          src="https://www.youtube.com/embed/lppb_YCj44M"
+          title="Signos de alarma en la madre: reconocer y actuar a tiempo"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/lppb_YCj44M" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="signos-alarma-infografia">
+      <div class="section-heading">
+        <h2>7. Señales de alarma en la madre</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%202/infografia-tema-2.jpeg" alt="Infografía de signos de alarma durante el embarazo y después del parto">
+      </figure>
+      <a class="download-button" href="tema%202/triptico-tema-2.pdf" download="Triptico-tema-2-signos-de-alarma.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar tríptico PDF signos de alarma
+      </a>
+      <a class="secondary-resource" href="tema%202/triptico-tema-2.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="content-section" id="preguntas-signos-alarma">
+      <div class="section-heading">
+        <h2>8. Preguntas frecuentes</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Es normal tener sangrado durante el embarazo?</summary>
+          <p>No se debe considerar normal: cualquier sangrado requiere valoración médica inmediata.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Debo esperar si el bebé se mueve menos?</summary>
+          <p>No. La disminución o ausencia de movimientos fetales debe valorarse sin demora.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Las señales de alarma pueden presentarse después del parto?</summary>
+          <p>Sí. Durante las primeras seis semanas pueden aparecer complicaciones; continúa el seguimiento y acude ante cualquier alarma.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide topic-three" id="recuperacion-parto-vaginal">
+      <div class="section-heading">
+        <h2>Recuperación después del parto vaginal</h2>
+        <p>Cuidados para el periodo posparto en casa.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Periodo de recuperación</h3>
+        <p>El puerperio inicia inmediatamente después del parto y dura aproximadamente 6 semanas, es decir, 42 días. Durante este tiempo el cuerpo se recupera de forma gradual: el útero vuelve a su tamaño, disminuye el sangrado, cicatriza el periné y se establece la lactancia.</p>
+        <p>La Organización Mundial de la Salud señala que las primeras seis semanas después del nacimiento son un momento crucial para la salud de la madre y del bebé, y publicó más de 60 recomendaciones para lograr una experiencia posnatal positiva, que incluyen la atención a la recuperación física y emocional de la madre, el apoyo a la familia y la detección oportuna de los signos de peligro.</p>
+      </div>
+
+      <h3 class="subsection-title">¿Qué esperar en los primeros días?</h3>
+      <div class="alarm-grid">
+        <article class="alarm-card">
+          <h3>Entuertos y loquios</h3>
+          <ul>
+            <li>El útero se contrae para volver a su tamaño. Los entuertos pueden doler los primeros días y son más notorios al amamantar.</li>
+            <li>Los loquios son un flujo parecido a una menstruación. Cambia de rojo brillante a rosado, marrón y finalmente blanquecino o amarillento.</li>
+            <li>El sangrado suele durar entre 4 y 6 semanas.</li>
+          </ul>
+        </article>
+        <article class="alarm-card">
+          <h3>Cansancio y recuperación perineal</h3>
+          <ul>
+            <li>Es frecuente sentir dolor e hinchazón en el periné, sobre todo si hubo desgarro o episiotomía.</li>
+            <li>Puede doler al sentarse, caminar u orinar durante los primeros días.</li>
+            <li>El cansancio y los cambios hormonales pueden provocar sensibilidad o tristeza temporal.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Higiene</h3>
+      <ul>
+        <li>Lávate las manos con agua y jabón antes y después de ir al baño y de cambiar la toalla sanitaria.</li>
+        <li>Lava la zona genital con agua y jabón neutro, de adelante hacia atrás, y seca con toques suaves sin frotar.</li>
+        <li>Cambia la toalla sanitaria con frecuencia, de preferencia cada 2 a 4 horas, aunque el flujo no parezca abundante.</li>
+        <li>Báñate diariamente con agua templada y jabón neutro. Usa ropa interior transpirable de algodón.</li>
+        <li>Mientras tengas loquios, usa toallas sanitarias y evita las duchas vaginales, los tampones y la copa menstrual. Consulta con el personal de salud antes de volver a usar tampones o la copa menstrual.</li>
+        <li>Para el dolor perineal, aplica frío local durante las primeras horas. Si necesitas analgésico oral, el paracetamol suele ser la primera opción y es compatible con la lactancia.</li>
+      </ul>
+
+      <h3 class="subsection-title">Descanso y sueño</h3>
+      <ul>
+        <li>Duerme cuando el bebé duerme. Tener entre 4 y 5 horas de sueño nocturno consolidado puede ayudar a la recuperación.</li>
+        <li>Crea un ambiente cómodo: habitación oscura, silenciosa y a temperatura agradable. Si hay ruidos, los tapones para los oídos pueden ayudar.</li>
+        <li>Evita estimulantes antes de acostarte, como cafeína o comidas pesadas. Dormir durante el día es válido si es necesario.</li>
+        <li>Limita las visitas y las interrupciones durante los primeros días. El descanso favorece el vínculo con el bebé y la lactancia.</li>
+      </ul>
+
+      <h3 class="subsection-title">Movilidad y ejercicio</h3>
+      <ul>
+        <li>Levantarte y caminar pronto favorece la recuperación. La NOM-007-SSA2-2016 recomienda favorecer la deambulación, la alimentación normal y la hidratación durante las primeras 8 horas después del parto.</li>
+        <li>Camina un poco todos los días y realiza estiramientos ligeros. Las caminatas pueden dividirse en sesiones de 10 minutos o acumular 30 minutos al menos 5 días a la semana.</li>
+        <li>Practica ejercicios del suelo pélvico: contrae los músculos del periné y relaja en series durante el día.</li>
+        <li>Evita esfuerzos grandes, cargar objetos pesados y pasar mucho tiempo de pie durante las primeras semanas.</li>
+      </ul>
+
+      <h3 class="subsection-title">Alimentación e hidratación</h3>
+      <ul>
+        <li>Consume una dieta equilibrada y bebe de 2 a 2.5 litros de agua al día.</li>
+        <li>Prioriza proteínas y alimentos con hierro, como pescado, huevo, legumbres y carnes con poca grasa. Incluye fibra mediante cereales integrales, frutas y verduras para prevenir el estreñimiento.</li>
+        <li>Incluye vitamina C, vitamina A y calcio. Las frutas y verduras son una buena fuente y los productos lácteos aportan calcio.</li>
+        <li>Reduce o evita alimentos ultraprocesados, bebidas energéticas y alcohólicas, café y jugos embotellados.</li>
+      </ul>
+
+      <h3 class="subsection-title">Apoyo familiar</h3>
+      <ul>
+        <li>La OMS recomienda fomentar la participación de la pareja: que esté presente en las revisiones, brinde apoyo a la mujer y atienda al recién nacido.</li>
+        <li>Repartir las tareas de la casa y el cuidado del bebé entre la pareja y la familia; la madre necesita ayuda, sobre todo los primeros días.</li>
+        <li>La familia debe conocer los signos de alarma y ayudar a vigilarlos; también debe apoyar el descanso de la madre y no dejarla sola con todas las tareas.</li>
+        <li>En la consulta puerperal se valora la adaptación psicosocial: los hábitos de descanso y sueño, la capacidad de autocuidarse y de cuidar al recién nacido, la disponibilidad de ayuda y apoyo, y la adaptación del padre y del entorno familiar.</li>
+      </ul>
+
+      <h3 class="subsection-title">Salud emocional</h3>
+      <div class="urgent-action">
+        <p>Es normal experimentar cambios emocionales después del parto. La OMS recomienda realizar la detección de depresión y ansiedad posparto en la madre y derivarla a tratamiento si es necesario. Busca valoración si aparecen tristeza profunda, llanto inconsolable, ansiedad intensa, sentimientos de culpa o fatiga extrema que dificulte el cuidado personal y el cuidado del bebé.</p>
+      </div>
+
+      <h3 class="subsection-title">Signos de alarma</h3>
+      <div class="table-wrap" role="region" aria-label="Signos de alarma después del parto vaginal">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Signo</th>
+              <th scope="col">Cuándo acudir</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Fiebre</strong></td><td>Temperatura mayor de 38 °C que persista más de 6 horas.</td></tr>
+            <tr><td><strong>Sangrado vaginal abundante</strong></td><td>Si empapas una toalla sanitaria nocturna en una hora o menos durante 2 a 3 horas seguidas, si hay coágulos mayores que una nuez o si reaparece después de disminuir.</td></tr>
+            <tr><td><strong>Secreciones con mal olor</strong></td><td>Acude para valoración inmediata.</td></tr>
+            <tr><td><strong>Dolor abdominal persistente</strong></td><td>Si no cede con el tratamiento indicado.</td></tr>
+            <tr><td><strong>Dolor perineal que aumenta</strong></td><td>También si hay separación de los puntos o salida de pus.</td></tr>
+            <tr><td><strong>Mareo o alteraciones visuales</strong></td><td>Ante pérdida del conocimiento, dolor de cabeza persistente, alteraciones visuales, náuseas o vómitos.</td></tr>
+            <tr><td><strong>Pantorrilla dolorosa o dificultad para respirar</strong></td><td>Acude si hay hinchazón o enrojecimiento de una sola pantorrilla, dificultad para respirar o dolor en el tórax.</td></tr>
+            <tr><td><strong>Molestias al orinar</strong></td><td>Acude ante dolor o ardor al orinar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsection-title">Consultas de seguimiento</h3>
+      <ul>
+        <li>La OMS recomienda atención de calidad durante al menos 24 horas después del nacimiento y un mínimo de tres reconocimientos posnatales adicionales en las seis primeras semanas, con visitas domiciliarias cuando sea posible.</li>
+        <li>En México, la NOM-007-SSA2-2016 establece revisiones a los 3 a 5 días y a los 28 días para vigilar la involución uterina, los loquios, la presión arterial, la frecuencia cardiaca y la temperatura.</li>
+        <li>El alta puede realizarse después de 24 horas si no existen complicaciones.</li>
+      </ul>
+
+      <h3 class="subsection-title">Recuperación después del parto vaginal</h3>
+      <div class="youtube-window" id="recuperacion-parto-video">
+        <iframe
+          src="https://www.youtube.com/embed/gvwUyFfpNwQ"
+          title="Recuperación después del parto vaginal"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/gvwUyFfpNwQ" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="recuperacion-parto-infografia">
+      <div class="section-heading">
+        <h2>Recuperación después del parto vaginal</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%203/infografia-tema-3.png" alt="Infografía de cuidados para la recuperación después del parto vaginal">
+      </figure>
+      <a class="download-button" href="tema%203/triptico-tema-3.pdf" download="Cuidados-recuperacion-posparto-vaginal.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF cuidados posparto
+      </a>
+      <a class="secondary-resource" href="tema%203/triptico-tema-3.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-four" id="herida-cesarea">
+      <div class="section-heading">
+        <h2>Herida de cesárea</h2>
+        <p>Cómo observarla, cuidarla y reconocer signos de infección.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Recuperación después de la cirugía</h3>
+        <p>La cesárea es la intervención quirúrgica mediante la cual se extrae al feto, vivo o muerto, de 22 semanas cumplidas o más, así como la placenta y sus anexos, a través de una incisión en la pared abdominal y uterina.</p>
+        <p>El puerperio quirúrgico inicia inmediatamente después del parto y dura aproximadamente 6 semanas, es decir, 42 días. Durante este tiempo el cuerpo se recupera y la herida cicatriza.</p>
+        <p>La infección de la herida quirúrgica es una complicación frecuente después de una cesárea y es prevenible en gran parte. Sigue las indicaciones de tu equipo de salud y no esperes a tu próxima cita si aparece una señal de alarma.</p>
+      </div>
+
+      <h3 class="subsection-title">Cómo es una herida normal</h3>
+      <ul>
+        <li>En los días posteriores a la cirugía es normal presentar enrojecimiento e hinchazón alrededor de la herida.</li>
+        <li>Puede haber un sangrado leve que solo manche la gasa. Estos síntomas suelen disminuir gradualmente.</li>
+        <li>Los bordes deben mantenerse unidos, sin separación, y el dolor debe ir disminuyendo con el paso de los días.</li>
+      </ul>
+
+      <h3 class="subsection-title">Observación de la incisión</h3>
+      <ol>
+        <li>Observa la herida todos los días, con buena luz. Revisa si los bordes están unidos y si hay separación, pus, inflamación excesiva o enrojecimiento.</li>
+        <li>Retira el apósito al día siguiente o antes de las primeras 24 horas para detectar signos inflamatorios locales: edema, enrojecimiento y dolor.</li>
+        <li>Si hay enrojecimiento, marca el borde con un bolígrafo y obsérvalo durante las siguientes 6 horas. Si aumenta o aparecen más síntomas, busca valoración.</li>
+        <li>Distingue la inflamación de la infección: el enrojecimiento alrededor de toda la herida, sin edema definido, puede ser inflamación. El enrojecimiento con edema en zonas definidas puede indicar infección.</li>
+        <li>Si sospechas infección, comprime suavemente y observa si aparece material purulento.</li>
+      </ol>
+
+      <h3 class="subsection-title">Cuidados diarios de la herida</h3>
+      <div class="alarm-grid">
+        <article class="alarm-card">
+          <h3>Limpieza y baño</h3>
+          <ul>
+            <li>Lava tus manos con agua y jabón antes de quitar el apósito o las gasas.</li>
+            <li>Durante el baño, limpia la herida con agua y jabón neutro líquido usando movimientos suaves.</li>
+            <li>Deja correr agua sobre la herida para retirar el exceso de jabón.</li>
+            <li>Sécala con gasas, dando toques suaves, y déjala expuesta al aire unos minutos.</li>
+            <li>Báñate diariamente con agua templada y jabón neutro. Evita bañarte en tina después de la cirugía.</li>
+          </ul>
+        </article>
+        <article class="alarm-card">
+          <h3>Protección y ropa</h3>
+          <ul>
+            <li>Usa ropa cómoda y holgada, así como ropa interior transpirable de algodón.</li>
+            <li>No uses ropa ajustada ni prendas que lleguen por debajo de la cintura y rocen la herida.</li>
+            <li>Usa vendaje o faja abdominal durante los próximos 40 días si el equipo de salud lo recomienda.</li>
+            <li>Protege la herida del sol y el calor. No nades en albercas hasta que cicatrice.</li>
+            <li>No pongas alcohol, agua oxigenada, yodo, cremas, talcos ni medicamentos caseros sobre la herida.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Puntos, grapas y revisión</h3>
+      <ul>
+        <li>Los puntos reabsorbibles se disuelven solos y no necesitan retirarse.</li>
+        <li>Las grapas y los puntos no reabsorbibles los retira el personal de salud en la revisión.</li>
+        <li>El retiro se realiza en el servicio de urgencias gineco-obstétricas según la fecha y el horario indicados por el médico responsable.</li>
+        <li>Nunca retires los puntos o las grapas en casa. Acude a valoración si uno se cae o si la herida se abre.</li>
+      </ul>
+
+      <h3 class="subsection-title">Signos de infección de la herida</h3>
+      <div class="table-wrap" aria-label="Tabla de signos de infección de la herida de cesárea">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Signo</th>
+              <th scope="col">Qué observar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Aumento del calor o dolor</strong></td><td>El dolor suele aumentar entre las 24 y las 72 horas y después disminuir. Si aumenta después de haber mejorado, puede indicar infección.</td></tr>
+            <tr><td><strong>Inflamación o enrojecimiento</strong></td><td>Busca atención si aumenta el endurecimiento, la inflamación, el volumen o el enrojecimiento.</td></tr>
+            <tr><td><strong>Salida de pus</strong></td><td>Se sospecha infección si sale líquido espeso de color verde-amarillento y mal olor.</td></tr>
+            <tr><td><strong>Separación de los bordes</strong></td><td>Acude si los bordes se separan o si se pierde una sutura.</td></tr>
+            <tr><td><strong>Fiebre</strong></td><td>Busca atención si presentas temperatura mayor de 38 °C.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsection-title">Cuándo buscar atención urgente</h3>
+      <div class="urgent-action">
+        <p>Acude de inmediato al servicio de urgencias si presentas fiebre mayor de 38 °C, separación de los bordes, inflamación excesiva, aumento de volumen, enrojecimiento, dolor intenso, salida de pus, sangrado abundante, dolor abdominal intenso, dificultad para respirar o dolor en el tórax.</p>
+      </div>
+
+      <h3 class="subsection-title">Recuperación general tras la cesárea</h3>
+      <ul>
+        <li><strong>Movilidad:</strong> levántate y camina pronto según indique el personal de salud para favorecer la circulación y prevenir complicaciones.</li>
+        <li><strong>Dieta e hidratación:</strong> mantén una dieta equilibrada y bebe de 2 a 2.5 litros de agua al día.</li>
+        <li><strong>Descanso:</strong> duerme cuando el bebé duerme y limita las visitas durante los primeros días.</li>
+        <li><strong>Actividad física:</strong> realiza caminatas y estiramientos ligeros. Evita el esfuerzo intenso, los abdominales y cargar objetos pesados.</li>
+        <li><strong>Actividad sexual:</strong> después de una cesárea sin complicaciones, espera aproximadamente 6 semanas y hasta que hayan desaparecido los loquios.</li>
+        <li><strong>Seguimiento:</strong> mantén al menos 24 horas de atención en el establecimiento y busca los contactos posnatales adicionales durante las primeras seis semanas.</li>
+      </ul>
+
+      <h3 class="subsection-title">Cuidados de la herida de cesárea</h3>
+      <div class="youtube-window" id="herida-cesarea-video">
+        <iframe
+          src="https://www.youtube.com/embed/XCcPaqbr5Rg"
+          title="Cuidados de la herida de cesárea"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/XCcPaqbr5Rg" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="herida-cesarea-infografia">
+      <div class="section-heading">
+        <h2>Cuidados de la herida de cesárea</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%204/infografia-tema-4.png" alt="Infografía visual para cuidar la herida de cesárea">
+      </figure>
+      <a class="download-button" href="tema%204/triptico-tema-4.pdf" download="Cuidados-herida-cesarea.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF cuidados de cesárea
+      </a>
+      <a class="secondary-resource" href="tema%204/triptico-tema-4.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-five" id="episiotomia-desgarro">
+      <div class="section-heading">
+        <h2>La episiotomía o el desgarro</h2>
+        <p>Cuidados de la herida perineal durante la recuperación posparto.</p>
+      </div>
+
+      <figure class="document-image">
+        <img src="tema%205/imagenes%20extraidas/image1.jpeg" alt="Diagrama de los posibles ángulos de episiotomía mediolateral">
+      </figure>
+
+      <h3 class="subsection-title">¿Qué es la episiotomía?</h3>
+      <p>La episiotomía es una incisión de unos 4 centímetros que se realiza en la vagina para ampliarla y favorecer el parto. Actualmente se utiliza la denominada episiotomía restrictiva: solo se realiza si el profesional considera que es necesaria para acortar el periodo expulsivo, evitar desgarros mayores o evitar el sufrimiento del bebé.</p>
+      <p>La incisión suele ser mediolateral y se dirige desde el introito hacia un lado.</p>
+
+      <h3 class="subsection-title">Su relación con el suelo pélvico</h3>
+      <p>La episiotomía o el desgarro son cortes que afectan directamente al suelo pélvico, el conjunto de músculos y ligamentos que sostiene los órganos internos del abdomen, como los aparatos digestivo, urinario y reproductor.</p>
+      <p>El suelo pélvico participa en el control de la continencia urinaria y anal y tiene una función importante en la respuesta sexual, incluida la sensación del orgasmo femenino.</p>
+      <p>Después de una episiotomía o desgarro, el suelo pélvico necesita cuidados para recuperarse por completo y recuperar sus funciones sin dificultad.</p>
+
+      <h3 class="subsection-title">¿Cuánto tarda en sanar la herida?</h3>
+      <div class="urgent-action">
+        <p>Después del parto, la herida se sutura con puntos que suelen caerse o reabsorberse entre las 2 y las 3 semanas posteriores al parto.</p>
+      </div>
+      <p>Si la herida se reabre antes de haber cicatrizado por completo, consulta con el personal sanitario para decidir si puede cicatrizar sola o si es necesario volver a suturar.</p>
+
+      <h3 class="subsection-title">Limpieza e higiene</h3>
+      <ul>
+        <li>La higiene es clave durante los primeros cuidados. Mantener la zona limpia ayuda a prevenir infecciones y favorece la cicatrización.</li>
+        <li>Limpiar la herida cada vez que uses el baño o tomes una ducha.</li>
+        <li>Usar agua tibia y jabón neutro.</li>
+        <li>Tras el lavado, secar la herida con una toalla limpia o papel higiénico suave, dando pequeños toques y sin frotar.</li>
+        <li>Aprovechar los ratos en casa para dejar la herida al aire libre. Puedes usar camisones sin ropa interior si te resulta cómodo.</li>
+        <li>Recuerda que la mejor forma de favorecer la cicatrización es mantener la zona limpia y seca.</li>
+      </ul>
+
+      <h3 class="subsection-title">Regeneración de la piel</h3>
+      <ul>
+        <li>Una vez que los puntos hayan desaparecido y la herida esté cicatrizada, puedes ayudar a la piel a recuperar su elasticidad mediante masajes.</li>
+        <li>Puedes utilizar aceite de rosa mosqueta, aceite de almendras o cremas ricas en vitamina E.</li>
+        <li>Hidratar la cicatriz puede favorecer la regeneración del tejido y ayudar a evitar queloides.</li>
+        <li>La cicatriz puede ser dolorosa al principio, pero el tejido se recupera con el tiempo, las terminaciones nerviosas se reconectan y la marca puede reducirse notablemente.</li>
+        <li>Busca la ayuda de un profesional especializado en la recuperación del suelo pélvico si tienes dudas o dificultad durante el proceso.</li>
+      </ul>
+
+      <h3 class="subsection-title">Cuándo consultar</h3>
+      <div class="urgent-action">
+        <p>Consulta con el personal de salud si la herida se reabre, presenta dolor intenso, mal olor, secreción, enrojecimiento, hinchazón, fiebre o dificultad para sentarte, caminar, orinar o tener relaciones sexuales.</p>
+      </div>
+
+      <h3 class="subsection-title">Cuidado de la episiotomía o el desgarro</h3>
+      <div class="youtube-window" id="episiotomia-desgarro-video">
+        <iframe
+          src="https://www.youtube.com/embed/wXcW1d75QiU"
+          title="Cuidado de la episiotomía o el desgarro"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/wXcW1d75QiU" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="episiotomia-desgarro-infografia">
+      <div class="section-heading">
+        <h2>Cuidado de la episiotomía o el desgarro</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%205/infografia-tema-5.jpeg" alt="Infografía educativa sobre el cuidado de la episiotomía o el desgarro">
+      </figure>
+      <a class="download-button" href="tema%205/triptico-tema-5.pdf" download="Cuidado-episiotomia-desgarro.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF cuidados perineales
+      </a>
+      <a class="secondary-resource" href="tema%205/triptico-tema-5.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide" id="cambios-puerperio">
+      <div class="section-heading">
+        <h2>Cambios habituales en el puerperio</h2>
+      </div>
+
+      <div class="topic-image-layout">
+        <div>
+          <p>El puerperio, comúnmente conocido como posparto o cuarentena, es el periodo de aproximadamente 6 a 8 semanas tras el alumbramiento en el que el cuerpo materno experimenta una profunda transición fisiológica, hormonal y emocional para regresar a su estado previo al embarazo.</p>
+          <p>Los cambios biológicos y adaptaciones más habituales se clasifican según los sistemas del organismo:</p>
+        </div>
+        <figure class="document-image">
+          <img src="tema%206/imagenes-word/ilustracion-enfermeria.jpg" alt="Ilustración de una profesional de enfermería">
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">Aparato genital y reproductor</h3>
+      <p>Involución uterina: el útero se contrae de forma paulatina (alrededor de 1 cm por día) para recuperar su tamaño original. Inmediatamente después del parto se palpa a la altura del ombligo y a las tres semanas ya se sitúa en la pelvis menor.</p>
+
+      <div class="topic-image-layout">
+        <div>
+          <p>Los loquios son el flujo vaginal compuesto por sangre, moco y tejido uterino. Durante los primeros 3 a 4 días son de color rojo intenso; del día 4 al 10 se tornan marrón rosado; y hacia el final de la cuarentena se vuelven blanquecinos o amarillentos hasta desaparecer.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Periodo</th>
+                  <th scope="col">Color de los loquios</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Durante los primeros 3 a 4 días</td>
+                  <td>Rojo intenso</td>
+                </tr>
+                <tr>
+                  <td>Del día 4 al 10</td>
+                  <td>Marrón rosado</td>
+                </tr>
+                <tr>
+                  <td>Hacia el final de la cuarentena</td>
+                  <td>Blanquecinos o amarillentos hasta desaparecer</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="document-image">
+          <img src="tema%206/imagenes-word/loquios.jpg" alt="Ilustración sobre los loquios después del parto">
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">Cambios endocrinos y lactancia</h3>
+      <p>Caída hormonal: tras la expulsión de la placenta, los niveles de estrógeno y progesterona caen de forma abrupta, lo que activa cambios metabólicos, pérdida de cabello transitoria y fluctuaciones del estado de ánimo.</p>
+      <p>Subida de la leche: los niveles de prolactina aumentan para iniciar la producción láctea. Entre el tercer y el quinto día posparto es habitual sentir las mamas duras, congestionadas y calientes debido a la transición del calostro a la leche madura.</p>
+      <figure class="document-image">
+        <img src="tema%206/imagenes-word/cambios-generales-puerperio.jpg" alt="Diagrama de cambios habituales en el puerperio">
+      </figure>
+
+      <h3 class="subsection-title">Signos de alarma en el puerperio</h3>
+      <ul>
+        <li>Fiebre mayor de 38 °C.</li>
+        <li>Flujo vaginal (loquios) con mal olor.</li>
+        <li>Dolor, calor y enrojecimiento en las mamas (mastitis).</li>
+        <li>Dolor abdominal.</li>
+        <li>Visión borrosa.</li>
+        <li>Acúfenos (zumbidos en los oídos).</li>
+      </ul>
+
+      <h3 class="subsection-title">Cambios en las mamas</h3>
+      <div class="topic-image-layout">
+        <p>Durante el puerperio, las mamas atraviesan una transformación rápida impulsada por la caída abrupta de estrógeno y progesterona tras la expulsión de la placenta, lo que permite que actúen la prolactina (producción de leche) y la oxitocina (eyección o salida de la leche).</p>
+        <figure class="document-image">
+          <img src="tema%206/imagenes-word/lactancia-materna.jpg" alt="Madre amamantando a su bebé">
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">Evolución por etapas en el posparto</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Etapa</th>
+              <th scope="col">Cambios en las mamas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primeros 2 a 3 días (fase de calostro).</td>
+              <td>Las mamas se sienten relativamente blandas y producen calostro, un líquido espeso y amarillento rico en anticuerpos. Los pezones suelen presentar mayor sensibilidad debido a la adaptación inicial a la succión del recién nacido.</td>
+            </tr>
+            <tr>
+              <td>Días 3 a 5 (subida de la leche).</td>
+              <td>El flujo sanguíneo y linfático hacia los senos aumenta de forma repentina mientras inicia la producción abundante de leche de transición. Los pechos aumentan notablemente de tamaño y se perciben duros, calientes, pesados y tensos.</td>
+            </tr>
+            <tr>
+              <td>A partir de la segunda semana (leche madura).</td>
+              <td>La inflamación inicial cede y las mamas se sienten más blandas y cómodas entre tomas. La producción se regula por el principio de oferta y demanda según el vaciamiento del pecho.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="document-image">
+        <img src="tema%206/imagenes-word/cambios-en-las-mamas.jpg" alt="Diagrama de la evolución de los cambios mamarios durante el puerperio">
+      </figure>
+
+      <h3 class="subsection-title">Cambios físicos y sensaciones habituales</h3>
+      <ul>
+        <li><strong>Reflejo de eyección:</strong> es común sentir un hormigueo, calor repentino o una leve punzada en ambos pechos cuando el bebé empieza a succionar (o al escucharlo llorar), acompañado de goteo espontáneo en el seno contrario.</li>
+        <li><strong>Areolas y glándulas de Montgomery:</strong> las areolas se mantienen oscurecidas y los pequeños bultos que las rodean (tubérculos de Montgomery) segregan un aceite natural que lubrica y protege la piel, además de emitir un olor que guía al bebé hacia el pezón.</li>
+        <li><strong>Red venosa y piel:</strong> las venas superficiales pueden hacerse muy visibles debido al aumento del riego sanguíneo, y pueden aparecer estrías por el estiramiento rápido de la piel.</li>
+        <li><strong>Si no se amamanta:</strong> cuando se decide no amamantar o se suspende la lactancia, también puede ocurrir una congestión temporal entre el tercer y el quinto día. Sin el estímulo de la succión, los alvéolos involucionan y la producción cesa gradualmente en un par de semanas.</li>
+      </ul>
+
+      <h3 class="subsection-title infographic-section-title">Cambios habituales en el puerperio</h3>
+      <figure class="document-resource">
+        <img src="tema%206/cambios%20habituales%20en%20el%20puerperio.jpeg" alt="Infografía con cambios habituales en el puerperio, loquios, cólicos, cambios en las mamas y signos de alarma">
+      </figure>
+
+      <h3 class="subsection-title">Material descargable</h3>
+      <a class="download-button" href="tema%206/infografia%20cambios%20en%20el%20puerperio.pdf" download="Infografia-cambios-puerperio.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar material sobre cambios en el puerperio
+      </a>
+      <a class="secondary-resource" href="tema%206/infografia%20cambios%20en%20el%20puerperio.pdf" target="_blank" rel="noopener">Abrir material PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-seven" id="dolor-indicaciones-alta">
+      <div class="section-heading">
+        <h2>Dolor e indicaciones de alta</h2>
+        <p>¿Cómo aliviar el dolor y seguir las indicaciones de alta después del parto?</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Identificar las medidas para aliviar el dolor después del parto, reconocer cómo utilizar de forma segura los medicamentos indicados al alta, resolver dudas sobre su uso durante la lactancia y saber cuándo buscar atención médica.</p>
+      </div>
+
+      <h3 class="subsection-title">Cuidados para aliviar el dolor después del parto</h3>
+      <p>Después del parto, es común presentar molestias debido a las contracciones uterinas, la sensibilidad en la zona perineal o la herida de la cesárea. El dolor debe disminuir poco a poco durante la recuperación.</p>
+      <p>Para controlarlo, es importante seguir las indicaciones de alta y utilizar los medicamentos de forma segura, especialmente durante la lactancia.</p>
+
+      <h3 class="subsection-title">Recomendaciones para la recuperación</h3>
+      <ul>
+        <li>Respeta las dosis, los horarios y la duración del tratamiento indicado.</li>
+        <li>Utiliza un registro de medicamentos para evitar olvidos o dosis duplicadas.</li>
+        <li>Evita la automedicación y consulta tus dudas sobre el uso de medicamentos durante la lactancia.</li>
+        <li>Mantén un descanso adecuado y adopta posiciones cómodas para aliviar las molestias.</li>
+      </ul>
+
+      <h3 class="subsection-title">Dolor, descanso y medicamentos</h3>
+      <p>Después del parto, pueden presentarse cólicos por las contracciones del útero, dolor muscular, sensibilidad en la zona perineal o dolor en la herida de la cesárea. Estas molestias forman parte del proceso de recuperación y deben disminuir de manera gradual.</p>
+      <p>Descansa durante el día, adopta posiciones cómodas al dormir y al amamantar, mantén una higiene adecuada de la herida y evita actividades que requieran esfuerzos excesivos.</p>
+      <p>Utiliza correctamente los medicamentos indicados al alta respetando las dosis, los horarios y la duración del tratamiento. Puedes organizar las tomas con un registro de horarios para evitar olvidos o errores.</p>
+      <p>Si olvidas una dosis, no la dupliques y consulta al personal de salud sobre qué hacer.</p>
+
+      <h3 class="subsection-title">Medicamentos durante la lactancia</h3>
+      <p>Existen medicamentos que pueden utilizarse de manera segura durante la lactancia, pero otros requieren ciertas precauciones. Informa al personal de salud que estás amamantando y evita la automedicación.</p>
+      <p>Consulta antes de tomar cualquier medicamento adicional, incluso aquellos de venta libre.</p>
+
+      <h3 class="subsection-title">Signos de alarma</h3>
+      <div class="urgent-action">
+        <p>Busca atención médica inmediata ante dolor intenso o que aumenta, fiebre de 38 °C o más, sangrado vaginal abundante, secreción con mal olor, enrojecimiento o pus en la herida, dolor de cabeza intenso y dificultad para respirar. No esperes a la siguiente consulta.</p>
+      </div>
+
+      <h3 class="subsection-title">Indicaciones de seguimiento</h3>
+      <p>Cumplir las indicaciones de alta, acudir a las consultas de seguimiento y resolver las dudas con el personal de salud ayuda a prevenir complicaciones y favorece una recuperación segura. Tu salud y bienestar son tan importantes como los de tu bebé.</p>
+
+      <h3 class="subsection-title">Preguntas frecuentes</h3>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Es normal sentir dolor después del parto?</summary>
+          <p>Sí. Es normal presentar cólicos, sensibilidad en la zona perineal o molestias en la herida de la cesárea. Deben disminuir gradualmente durante la recuperación.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Puedo tomar medicamentos para el dolor si estoy amamantando?</summary>
+          <p>Sí, existen medicamentos compatibles con la lactancia. Toma únicamente los indicados por el personal de salud y evita la automedicación.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Qué debo hacer si el dolor aumenta a pesar de tomar mis medicamentos?</summary>
+          <p>Busca atención médica inmediata. No aumentes la dosis ni tomes otros medicamentos por tu cuenta.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Qué debes hacer si olvidas tomar una dosis de tu medicamento?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta">
+            <button type="button" class="answer-button" data-correct="false">Tomar el doble en el siguiente horario</button>
+            <button type="button" class="answer-button" data-correct="true">Consultar al personal de salud y evitar duplicar la dosis</button>
+            <button type="button" class="answer-button" data-correct="false">Suspender todo el tratamiento</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿En cuál de las siguientes situaciones debes buscar atención médica inmediata?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta">
+            <button type="button" class="answer-button" data-correct="false">Cuando las molestias leves disminuyen</button>
+            <button type="button" class="answer-button" data-correct="false">Cuando tienes cansancio leve después de una actividad</button>
+            <button type="button" class="answer-button" data-correct="true">Cuando presentas dolor intenso o fiebre de 38 °C o más</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Dolor e indicaciones de alta</h3>
+      <div class="youtube-window" id="dolor-indicaciones-alta-video">
+        <iframe
+          src="https://www.youtube.com/embed/cHqPaXVXXHs"
+          title="Dolor e indicaciones de alta"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtube.com/shorts/cHqPaXVXXHs?feature=share" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="dolor-indicaciones-infografia">
+      <div class="section-heading">
+        <h2>Dolor e indicaciones de alta</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%207/infografia-tema-7.jpeg" alt="Infografía sobre la continuidad de la atención después del parto e indicaciones de alta">
+      </figure>
+      <a class="download-button" href="tema%207/triptico-tema-7.pdf" download="Dolor-indicaciones-alta.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF dolor e indicaciones de alta
+      </a>
+      <a class="secondary-resource" href="tema%207/triptico-tema-7.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-eight" id="movilidad-actividades">
+      <div class="section-heading">
+        <h2>Movilidad y actividades cotidianas</h2>
+        <p>¿Cómo retomar tus actividades cotidianas de forma segura después del parto?</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Identificar cómo organizar los periodos de descanso, solicitar apoyo familiar y retomar las actividades cotidianas de manera gradual y segura, respetando las indicaciones de alta.</p>
+      </div>
+
+      <h3 class="subsection-title">Importancia del descanso y la recuperación física</h3>
+      <p>Después del parto, mantener un equilibrio entre el descanso y la actividad física favorece la recuperación, mejora la circulación sanguínea y ayuda a prevenir el agotamiento.</p>
+      <p>Las actividades cotidianas deben retomarse de manera gradual, considerando el tipo de parto, el estado de salud y las indicaciones de alta.</p>
+
+      <h3 class="subsection-title">Recomendaciones generales</h3>
+      <ul>
+        <li>Organiza tus actividades y establece periodos de descanso durante el día.</li>
+        <li>Solicita apoyo familiar para las tareas del hogar y el cuidado del recién nacido.</li>
+        <li>Realiza caminatas cortas y aumenta tu actividad física de manera gradual.</li>
+        <li>Evita cargar objetos pesados y realizar actividades que requieran esfuerzos excesivos hasta que el personal de salud indique que es seguro.</li>
+        <li>Respeta los límites de tu cuerpo y sigue las indicaciones de alta durante la recuperación.</li>
+      </ul>
+
+      <h3 class="subsection-title">Movilidad y apoyo durante el posparto</h3>
+      <p>Después del parto, el cuerpo necesita tiempo para recuperar fuerza y energía. Los movimientos suaves y las caminatas cortas ayudan a mejorar la circulación sanguínea, reducir el riesgo de coágulos y favorecer la recuperación física.</p>
+      <p>Levántate lentamente, apóyate con los brazos y evita movimientos bruscos, especialmente después de una cesárea.</p>
+      <p>Organiza los periodos de descanso durante el día y aprovecha los momentos en que el bebé duerme. Alternar las actividades con pausas ayuda a recuperar energía y evita el agotamiento.</p>
+
+      <h3 class="subsection-title">Apoyo familiar</h3>
+      <ul>
+        <li>Solicita ayuda a tu pareja, familiares o personas de confianza.</li>
+        <li>Distribuye las tareas del hogar y el cuidado del bebé.</li>
+        <li>Pide apoyo para preparar alimentos, hacer compras y realizar actividades que te exijan demasiado.</li>
+        <li>Aceptar ayuda te permite descansar y atender tus necesidades y las del recién nacido.</li>
+      </ul>
+
+      <h3 class="subsection-title">Retorno gradual a tus actividades</h3>
+      <div class="alarm-grid">
+        <article class="alarm-card">
+          <h3>Primera semana</h3>
+          <ul>
+            <li>Prioriza el descanso.</li>
+            <li>Realiza movimientos suaves, estiramientos y respiraciones profundas.</li>
+            <li>Camina distancias cortas dentro de casa.</li>
+          </ul>
+        </article>
+        <article class="alarm-card">
+          <h3>Segunda a cuarta semana</h3>
+          <ul>
+            <li>Aumenta poco a poco tu actividad.</li>
+            <li>Camina distancias cortas y realiza tareas ligeras.</li>
+            <li>Evita preparar alimentos pesados o hacer esfuerzos prolongados.</li>
+          </ul>
+        </article>
+        <article class="alarm-card">
+          <h3>Quinta a sexta semana</h3>
+          <ul>
+            <li>Retoma actividades habituales de manera gradual.</li>
+            <li>Revisa con el personal de salud cuándo puedes realizar ejercicio físico.</li>
+            <li>Evita cargar objetos pesados y actividades que requieran esfuerzo excesivo.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Actividades que puedes realizar</h3>
+      <ul>
+        <li>Caminatas cortas dentro de casa o al aire libre, según te lo permita el estado de salud.</li>
+        <li>Tareas ligeras del hogar.</li>
+        <li>Preparación de alimentos sencillos.</li>
+        <li>Estiramientos suaves y respiraciones profundas.</li>
+        <li>Cuidado y alimentación del bebé.</li>
+      </ul>
+
+      <h3 class="subsection-title">Actividades que debes evitar al inicio</h3>
+      <ul>
+        <li>Cargar objetos pesados, con un peso aproximado mayor a 5 kg.</li>
+        <li>Ejercicio intenso o abdominales fuertes.</li>
+        <li>Limpiar con movimientos pesados o estar de pie durante mucho tiempo sin descanso.</li>
+        <li>Jornadas prolongadas sin pausas.</li>
+      </ul>
+
+      <h3 class="subsection-title">Cuándo buscar atención médica inmediata</h3>
+      <div class="urgent-action">
+        <p>Detente y busca atención médica si aparece dolor intenso o que aumenta, sangrado vaginal abundante, fiebre de 38 °C o más, mareos intensos, debilidad, dificultad para respirar o imposibilidad de realizar tus actividades habituales.</p>
+      </div>
+
+      <h3 class="subsection-title">Preguntas frecuentes</h3>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Cuándo puedo comenzar a caminar después del parto?</summary>
+          <p>Puedes comenzar con caminatas cortas cuando tu estado de salud lo permita. Aumenta la actividad de manera gradual y sigue las indicaciones de alta.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Cómo puedo organizar mi descanso mientras cuido a mi bebé?</summary>
+          <p>Aprovecha los momentos en que tu bebé duerme, alterna tus actividades con periodos de descanso y solicita apoyo a familiares o personas de confianza.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Cuándo puedo retomar las actividades del hogar y hacer ejercicio?</summary>
+          <p>Depende del tipo de parto y de tu recuperación. Comienza con actividades ligeras, evita los esfuerzos excesivos y sigue las recomendaciones del personal de salud.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Cuál es la forma adecuada de retomar la actividad física después del parto?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 8">
+            <button type="button" class="answer-button" data-correct="true">Comenzar con caminatas cortas y aumentar la actividad de manera gradual</button>
+            <button type="button" class="answer-button" data-correct="false">Realizar ejercicios intensos desde los primeros días</button>
+            <button type="button" class="answer-button" data-correct="false">Permanecer en cama durante toda la recuperación</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Qué puedes hacer para evitar el agotamiento durante el posparto?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 8">
+            <button type="button" class="answer-button" data-correct="false">Realizar todas las tareas del hogar sin ayuda</button>
+            <button type="button" class="answer-button" data-correct="false">Evitar descansar durante el día</button>
+            <button type="button" class="answer-button" data-correct="true">Organizar periodos de descanso y solicitar apoyo familiar</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Video: movilidad y actividades cotidianas</h3>
+      <div class="youtube-window" id="movilidad-actividades-video">
+        <iframe
+          src="https://www.youtube.com/embed/mIYZGujSQP4"
+          title="Video sobre movilidad y actividades cotidianas después del parto"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/mIYZGujSQP4" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="movilidad-actividades-infografia">
+      <div class="section-heading">
+        <h2>Movilidad y actividades cotidianas</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%208/infografia-tema-8.jpeg" alt="Infografía de movilidad y actividades cotidianas después del parto">
+      </figure>
+      <a class="download-button" href="tema%208/triptico-tema-8.pdf" download="Movilidad-actividades-cotidianas.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF movilidad y actividades
+      </a>
+      <a class="secondary-resource" href="tema%208/triptico-tema-8.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-nine" id="alimentacion-hidratacion">
+      <div class="section-heading">
+        <h2>Alimentación e hidratación</h2>
+        <p>¿Cómo alimentarme e hidratarme después del parto?</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Orientar sobre la importancia de mantener una alimentación equilibrada y una hidratación adecuada para favorecer la recuperación física, recuperar energía y apoyar la producción de leche materna.</p>
+      </div>
+
+      <h3 class="subsection-title">Importancia de una buena alimentación</h3>
+      <p>Después del nacimiento del bebé, el cuerpo de la madre necesita recuperar energía y nutrientes. Una alimentación saludable favorece la cicatrización, ayuda a prevenir el estreñimiento, contribuye al mantenimiento de la salud y apoya la producción de leche materna.</p>
+
+      <h3 class="subsection-title">Alimentos accesibles</h3>
+      <div class="alarm-grid food-access-grid">
+        <details class="alarm-card">
+          <summary>Frutas</summary>
+          <ul>
+            <li>Plátano</li>
+            <li>Papaya</li>
+            <li>Naranja</li>
+            <li>Sandía</li>
+            <li>Guayaba</li>
+          </ul>
+        </details>
+        <details class="alarm-card">
+          <summary>Verduras</summary>
+          <ul>
+            <li>Zanahoria</li>
+            <li>Chayote</li>
+            <li>Calabacita</li>
+            <li>Espinaca</li>
+            <li>Jitomate</li>
+          </ul>
+        </details>
+        <details class="alarm-card">
+          <summary>Cereales y leguminosas</summary>
+          <ul>
+            <li>Frijoles</li>
+            <li>Lentejas</li>
+            <li>Arroz</li>
+            <li>Avena</li>
+            <li>Tortillas de maíz</li>
+          </ul>
+        </details>
+        <details class="alarm-card">
+          <summary>Alimentos con proteína</summary>
+          <ul>
+            <li>Huevo</li>
+            <li>Pollo</li>
+            <li>Sardinas</li>
+            <li>Atún</li>
+            <li>Queso</li>
+          </ul>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Anemia y suplementos</h3>
+      <p>Después del parto, algunas mujeres pueden presentar anemia, especialmente si tuvieron pérdidas importantes de sangre.</p>
+      <ul>
+        <li>Consume alimentos ricos en hierro.</li>
+        <li>Combina los alimentos con hierro con frutas ricas en vitamina C.</li>
+        <li>Toma ácido fólico únicamente siguiendo las indicaciones del personal de salud.</li>
+        <li>Acude a revisión si presentas cansancio intenso, palidez, mareos o debilidad.</li>
+      </ul>
+
+      <h3 class="subsection-title">Hidratación durante el puerperio</h3>
+      <p>La hidratación es fundamental para la recuperación después del parto. Se recomienda beber al menos ocho vasos de agua al día para ayudar a prevenir la deshidratación y facilitar la eliminación de líquidos acumulados durante el embarazo.</p>
+      <ul>
+        <li>Mantén una alimentación variada y equilibrada.</li>
+        <li>Una hidratación adecuada ayuda a regular la temperatura corporal y mejorar el tránsito intestinal.</li>
+        <li>Evita el consumo de alcohol.</li>
+        <li>No utilices suplementos o vitaminas sin indicación del personal de salud.</li>
+        <li>Consulta a un profesional de nutrición para recibir recomendaciones personalizadas.</li>
+      </ul>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Por qué es importante consumir alimentos ricos en hierro después del parto?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 9">
+            <button type="button" class="answer-button" data-correct="false">Porque sustituyen la necesidad de descansar</button>
+            <button type="button" class="answer-button" data-correct="true">Porque ayudan a prevenir o tratar la anemia y favorecen la recuperación</button>
+            <button type="button" class="answer-button" data-correct="false">Porque sustituyen todas las demás comidas</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Qué beneficio tiene tomar suficiente agua durante el puerperio?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 9">
+            <button type="button" class="answer-button" data-correct="true">Evita la deshidratación y apoya la producción de leche materna y la recuperación</button>
+            <button type="button" class="answer-button" data-correct="false">Permite evitar todas las revisiones médicas</button>
+            <button type="button" class="answer-button" data-correct="false">Hace innecesaria una alimentación variada</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Hidratación durante el puerperio</h3>
+      <div class="youtube-window" id="hidratacion-puerperio-video">
+        <iframe
+          src="https://www.youtube.com/embed/LlMQB2So568"
+          title="Video sobre hidratación durante el puerperio"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/LlMQB2So568" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="alimentacion-hidratacion-infografia">
+      <div class="section-heading">
+        <h2>Alimentación saludable</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%209/infografia.jpeg" alt="Infografía sobre alimentación e hidratación después del parto">
+      </figure>
+      <a class="download-button" href="tema%209/descargable.pdf" download="Alimentacion-hidratacion.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF alimentación e hidratación
+      </a>
+      <a class="secondary-resource" href="tema%209/descargable.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-ten" id="bienestar-emocional">
+      <div class="section-heading">
+        <h2>Bienestar emocional y apoyo familiar</h2>
+        <p>¿Cómo cuidar la salud emocional durante el puerperio?</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Promover el bienestar emocional de la mujer mediante el autocuidado, la identificación de cambios emocionales y el apoyo de la familia para favorecer una recuperación saludable.</p>
+      </div>
+
+      <h3 class="subsection-title">¿Qué es el bienestar emocional durante el puerperio?</h3>
+      <p>El puerperio es la etapa posterior al parto durante la cual el cuerpo se recupera y también ocurren cambios emocionales y hormonales. Es posible sentir alegría, cansancio, tristeza, preocupación o irritabilidad.</p>
+      <p>Cuidar la salud emocional y contar con el apoyo de la familia puede ayudar a atravesar esta etapa con mayor seguridad y tranquilidad.</p>
+
+      <figure class="document-image">
+        <img src="tema%2010/imagen-bienestar-emocional.png" alt="Apoyo emocional y familiar durante el puerperio">
+      </figure>
+
+      <h3 class="subsection-title">Acciones para favorecer el bienestar emocional</h3>
+      <ul>
+        <li>Permite que la madre descanse y duerma cuando sea posible.</li>
+        <li>Apoya el cuidado del bebé y las actividades del hogar.</li>
+        <li>Escúchala sin juzgar sus sentimientos.</li>
+        <li>Favorece una alimentación saludable y momentos de autocuidado.</li>
+        <li>Busca ayuda profesional si aparece tristeza intensa, ansiedad o síntomas que persisten.</li>
+      </ul>
+
+      <h3 class="subsection-title">Apoyo familiar</h3>
+      <p>Las familiares y personas cercanas pueden escuchar, compartir las responsabilidades del hogar y el cuidado del bebé, y acompañar a la madre a solicitar atención profesional cuando lo necesite.</p>
+
+      <h3 class="subsection-title">Cuándo buscar ayuda</h3>
+      <div class="urgent-action">
+        <p>Solicita atención profesional si la tristeza es persistente, la ansiedad es intensa o los cambios emocionales dificultan el cuidado personal y del bebé. No esperes a que los síntomas desaparezcan por sí solos.</p>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Es normal sentir tristeza después del parto?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 10">
+            <button type="button" class="answer-button" data-correct="true">Algunas emociones son comunes, pero la tristeza persistente requiere atención profesional</button>
+            <button type="button" class="answer-button" data-correct="false">Nunca se debe presentar ninguna emoción después del parto</button>
+            <button type="button" class="answer-button" data-correct="false">Toda tristeza intensa siempre desaparece sin ayuda</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Por qué es importante el apoyo familiar durante el puerperio?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 10">
+            <button type="button" class="answer-button" data-correct="false">Porque la madre no necesita cuidarse ni descansar</button>
+            <button type="button" class="answer-button" data-correct="true">Porque permite descansar, compartir tareas y sentirse acompañada</button>
+            <button type="button" class="answer-button" data-correct="false">Porque reemplaza completamente la atención médica</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Bienestar emocional y apoyo familiar</h3>
+      <div class="youtube-window" id="bienestar-emocional-video">
+        <iframe
+          src="https://www.youtube.com/embed/oHCO20EKxpI"
+          title="Video sobre bienestar emocional y apoyo familiar durante el puerperio"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/oHCO20EKxpI" target="_blank" rel="noopener">Abrir video en YouTube</a>
+    </section>
+
+    <section class="content-section infographic-section" id="bienestar-emocional-infografia">
+      <div class="section-heading">
+        <h2>Bienestar emocional y apoyo familiar</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%2010/infografia%20.jpeg" alt="Infografía sobre bienestar emocional y apoyo familiar durante el puerperio">
+      </figure>
+      <a class="download-button" href="tema%2010/descargable.pdf" download="Bienestar-emocional-apoyo-familiar.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar PDF bienestar emocional
+      </a>
+      <a class="secondary-resource" href="tema%2010/descargable.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-eleven" id="como-amamantar">
+      <div class="section-heading">
+        <h2>Cómo amamantar correctamente a tu bebé</h2>
+        <p>Reconoce las señales de hambre, encuentra una posición cómoda y revisa el agarre.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Orientar sobre las señales de hambre, las posiciones y el agarre para favorecer una lactancia cómoda y una alimentación eficaz del bebé.</p>
+      </div>
+
+      <h3 class="subsection-title">¿Qué es la lactancia materna?</h3>
+      <p>Es la alimentación del bebé con leche producida por las mamas. La Organización Mundial de la Salud recomienda iniciar la lactancia durante la primera hora después del nacimiento, mantenerla de manera exclusiva durante los primeros seis meses y continuarla junto con alimentos complementarios hasta los dos años o más.</p>
+      <figure class="document-image">
+        <img src="tema%2011/imagen-amamantamiento.jpeg" alt="Madre amamantando a su bebé en una posición cómoda">
+      </figure>
+
+      <h3 class="subsection-title">Señales de hambre del bebé</h3>
+      <p>Ofrece el pecho cuando notes señales tempranas, antes de que el bebé comience a llorar:</p>
+      <ul>
+        <li>Abre la boca o saca la lengua.</li>
+        <li>Mueve la cabeza buscando el pecho.</li>
+        <li>Se lleva las manos a la boca o realiza movimientos de succión.</li>
+        <li>Se muestra inquieto.</li>
+      </ul>
+      <p>El llanto puede ser una señal tardía de hambre.</p>
+      <figure class="document-image">
+        <img src="tema%2011/imagen-senales-hambre.png" alt="Señales tempranas, intermedias y tardías de hambre en el bebé">
+      </figure>
+
+      <h3 class="subsection-title">Posiciones para amamantar</h3>
+      <p>Busca una posición cómoda que mantenga al bebé cerca, con la cabeza y el cuerpo alineados y frente al pecho.</p>
+      <ul>
+        <li><strong>Posición de cuna:</strong> el bebé descansa sobre el brazo de la madre, frente al pecho.</li>
+        <li><strong>Cuna cruzada:</strong> se sostiene al bebé con el brazo contrario al pecho que se ofrece.</li>
+        <li><strong>Balón de fútbol:</strong> el bebé se coloca debajo del brazo de la madre.</li>
+        <li><strong>Acostada de lado:</strong> la madre y el bebé permanecen de lado, frente a frente; al terminar, coloca al bebé boca arriba en su espacio seguro para dormir.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2011/imagen-posiciones-lactancia.jpeg" alt="Ilustraciones de distintas posiciones para amamantar">
+      </figure>
+
+      <h3 class="subsection-title">Técnica y agarre correcto</h3>
+      <p>Un buen agarre ayuda al bebé a obtener leche y puede prevenir lesiones en los pezones:</p>
+      <ol>
+        <li>Coloca al bebé frente a tu cuerpo, con la cabeza y el cuerpo alineados.</li>
+        <li>Pon su nariz frente al pezón y espera a que abra ampliamente la boca.</li>
+        <li>Acerca al bebé al pecho para que abarque el pezón y buena parte de la areola.</li>
+      </ol>
+      <p>Observa que tenga la boca bien abierta, los labios hacia afuera, el mentón tocando el pecho y succiones profundas con deglución perceptible. Si hay dolor persistente, pide que revisen el agarre y la posición.</p>
+      <figure class="document-image">
+        <img src="tema%2011/imagen-agarre-correcto.jpeg" alt="Señales de un buen agarre durante la lactancia">
+      </figure>
+
+      <h3 class="subsection-title">Lactancia a libre demanda y apoyo</h3>
+      <ul>
+        <li>Ofrece el pecho cada vez que el bebé muestre señales de hambre, de día y de noche; no es necesario establecer horarios rígidos.</li>
+        <li>Permite que el bebé termine de alimentarse del primer pecho y ofrece el otro si aún muestra interés.</li>
+        <li>Solicita orientación en el centro de salud, hospital o con personal capacitado si tienes dudas sobre posición o agarre.</li>
+        <li>Pide a familiares que te apoyen con el descanso, el cuidado del bebé y las tareas del hogar.</li>
+      </ul>
+
+      <h3 class="subsection-title">Preguntas frecuentes</h3>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Cada cuánto debo amamantar?</summary>
+          <p>Ofrece el pecho a libre demanda, cada vez que el bebé muestre señales de hambre, también durante la noche.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Cómo reconozco un buen agarre?</summary>
+          <p>La boca está bien abierta, los labios hacia afuera, el mentón toca el pecho y el bebé realiza succiones profundas.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Cuándo conviene ofrecer el pecho?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 11">
+            <button type="button" class="answer-button" data-correct="true">Cuando el bebé muestra señales tempranas de hambre</button>
+            <button type="button" class="answer-button" data-correct="false">Solo después de que llora por mucho tiempo</button>
+            <button type="button" class="answer-button" data-correct="false">Únicamente en horarios rígidos</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Qué indica un buen agarre?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 11">
+            <button type="button" class="answer-button" data-correct="false">El bebé sujeta solo la punta del pezón</button>
+            <button type="button" class="answer-button" data-correct="true">La boca está abierta, los labios hacia afuera y el mentón toca el pecho</button>
+            <button type="button" class="answer-button" data-correct="false">La madre siente dolor persistente durante toda la toma</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section infographic-section" id="como-amamantar-recursos">
+      <div class="section-heading">
+        <h2>Materiales sobre cómo amamantar</h2>
+      </div>
+      <h3 class="subsection-title">Cómo amamantar</h3>
+      <div class="youtube-window" id="como-amamantar-video">
+        <iframe
+          src="https://www.youtube.com/embed/Xex6pzSJ2g8"
+          title="Video sobre cómo amamantar"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/Xex6pzSJ2g8" target="_blank" rel="noopener">Abrir video en YouTube</a>
+      <h3 class="subsection-title">Diapositivas</h3>
+      <div class="slide-viewer" id="amamantar-presentation">
+        <div class="slide-frame">
+          <button class="slide-image-button" id="presentation-image-next" type="button" aria-label="Avanzar a la siguiente diapositiva">
+            <img id="presentation-slide-image" class="slide-viewer-image" src="tema%2011/diapositivas/diapositiva-01.png" alt="Diapositiva 1: ¿Cómo amamantar?">
+          </button>
+        </div>
+        <div class="slide-controls">
+          <button class="slide-control-button slide-viewer-previous" id="presentation-previous" type="button" aria-label="Diapositiva anterior">Anterior</button>
+          <p aria-live="polite">Diapositiva <span class="slide-viewer-number" id="presentation-slide-number">1</span> de 7</p>
+          <button class="slide-control-button slide-viewer-next" id="presentation-next" type="button" aria-label="Siguiente diapositiva">Siguiente</button>
+        </div>
+      </div>
+      <p class="secondary-resource">Haz clic en la diapositiva o en “Siguiente” para avanzar.</p>
+      <h3 class="subsection-title">Descargar materiales</h3>
+      <a class="download-button" href="tema%2011/Folleto_Lactancia_Materna.pdf" download="Folleto-Lactancia-Materna.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar folleto de lactancia materna
+      </a>
+      <a class="secondary-resource" href="tema%2011/Folleto_Lactancia_Materna.pdf" target="_blank" rel="noopener">Abrir folleto PDF en una nueva pestaña</a>
+      <a class="secondary-resource" href="tema%2011/Presentaci%C3%B3n%20Diapositivas%20como%20amamantar.pptx" download="Presentacion-Como-Amamantar.pptx">Descargar presentación sobre cómo amamantar</a>
+    </section>
+
+    <section class="guide topic-twelve" id="dificultades-lactancia">
+      <div class="section-heading">
+        <h2>Dificultades de la lactancia materna</h2>
+        <p>Reconoce las molestias frecuentes y cuándo buscar apoyo profesional.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Orientar sobre dificultades frecuentes de la lactancia, medidas de cuidado y señales que requieren valoración de personal de salud.</p>
+      </div>
+
+      <h3 class="subsection-title">Dificultades que pueden presentarse</h3>
+      <p>Durante la lactancia pueden aparecer dolor, grietas en los pezones, congestión mamaria o mastitis. No tienes que enfrentar estas dificultades sola: pedir ayuda y revisar el agarre puede facilitar la atención.</p>
+
+      <h3 class="subsection-title">Dolor durante la lactancia</h3>
+      <p>Puede relacionarse con un agarre o posición inadecuados, succión superficial o lesiones en los pezones. El dolor persistente, intenso o acompañado de heridas no debe ignorarse.</p>
+      <ul>
+        <li>Revisa que el bebé abra bien la boca y abarque buena parte de la areola.</li>
+        <li>Acerca al bebé al pecho, con su abdomen frente al tuyo.</li>
+        <li>Si necesitas interrumpir la succión, introduce suavemente un dedo limpio por la comisura de su boca; no lo retires bruscamente.</li>
+        <li>Solicita apoyo para revisar el agarre y la posición, y evita productos irritantes sobre los pezones.</li>
+      </ul>
+
+      <h3 class="subsection-title">Grietas en los pezones</h3>
+      <p>Son pequeñas heridas o fisuras que pueden causar ardor, dolor o sangrado. A menudo se relacionan con el agarre, la posición o la fricción.</p>
+      <ul>
+        <li>Corrige el agarre y la posición con ayuda de personal capacitado.</li>
+        <li>Lava los pezones con agua durante la higiene habitual y evita aplicar jabón directamente o manipular las heridas.</li>
+        <li>Busca valoración si las lesiones persisten, empeoran o presentan secreción.</li>
+        <li>No suspendas automáticamente la lactancia; consulta con personal de salud para recibir orientación según tu situación.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2012/imagen-grietas.jpeg" alt="Ejemplos de lesiones o grietas en el pezón">
+      </figure>
+
+      <h3 class="subsection-title">Congestión o ingurgitación mamaria</h3>
+      <p>Puede causar aumento de volumen, tensión, endurecimiento, sensibilidad y dificultad para que el bebé se agarre al pecho.</p>
+      <ul>
+        <li>Ofrece el pecho a libre demanda y observa las señales de hambre del bebé.</li>
+        <li>Si la areola está muy tensa, extrae suavemente solo un poco de leche para facilitar el agarre.</li>
+        <li>Usa compresas frías para aliviar la inflamación y el dolor, y un sostén cómodo que no comprima.</li>
+        <li>Evita masajes profundos o dolorosos y la extracción excesiva si no es necesaria.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2012/imagen-congestion.jpeg" alt="Comparación ilustrada de una mama sin congestión y con ingurgitación">
+      </figure>
+
+      <h3 class="subsection-title">Mastitis y señales de alarma</h3>
+      <p>La mastitis es una inflamación del tejido mamario que puede presentarse con dolor, enrojecimiento, calor, inflamación o fiebre. Si aparece fiebre o malestar general, solicita valoración médica el mismo día.</p>
+      <ul>
+        <li>Busca atención si tienes fiebre de 38 °C o más, escalofríos, dolor que empeora o una zona roja, caliente e hinchada.</li>
+        <li>Solicita atención urgente si presentas confusión, desmayo, dificultad para respirar o deterioro importante del estado general.</li>
+        <li>No te automediques ni inicies antibióticos sin indicación médica. El personal de salud determinará el tratamiento adecuado.</li>
+        <li>Si te encuentras en condiciones de hacerlo, continúa con la lactancia fisiológica salvo que un profesional indique algo distinto para tu caso.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2012/imagen-mastitis.jpeg" alt="Madre con fiebre que requiere valoración por personal de salud">
+      </figure>
+
+      <h3 class="subsection-title">¿Dónde solicitar apoyo?</h3>
+      <ul>
+        <li>En un centro de salud o unidad de medicina familiar, para revisar las mamas y recibir orientación.</li>
+        <li>Con personal de enfermería capacitado en lactancia, para revisar posición, agarre y extracción.</li>
+        <li>En un hospital o servicio de urgencias ante fiebre, dolor intenso o empeoramiento.</li>
+        <li>En grupos de apoyo a la lactancia para recibir acompañamiento; no sustituyen la valoración médica si hay complicaciones.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2012/imagen-atencion-salud.jpeg" alt="Personal de salud apoyando a una madre durante la lactancia">
+      </figure>
+
+      <div class="urgent-action">
+        <p>El dolor persistente, las grietas que no mejoran y la fiebre durante la lactancia requieren apoyo. Solicitar ayuda a tiempo puede prevenir complicaciones. Este material es educativo y no sustituye una valoración individual.</p>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Qué debes hacer si tienes fiebre y una mama roja y dolorosa?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 12">
+            <button type="button" class="answer-button" data-correct="false">Esperar varios días sin solicitar ayuda</button>
+            <button type="button" class="answer-button" data-correct="true">Solicitar valoración médica el mismo día</button>
+            <button type="button" class="answer-button" data-correct="false">Iniciar antibióticos por cuenta propia</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Cuál es una medida útil ante la congestión mamaria?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 12">
+            <button type="button" class="answer-button" data-correct="false">Realizar masajes profundos aunque causen dolor</button>
+            <button type="button" class="answer-button" data-correct="false">Suspender siempre la lactancia de inmediato</button>
+            <button type="button" class="answer-button" data-correct="true">Ofrecer el pecho a libre demanda y usar compresas frías</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section infographic-section" id="dificultades-lactancia-infografia">
+      <h3 class="subsection-title">Dificultades para amamantar</h3>
+      <div class="youtube-window" id="dificultades-lactancia-video">
+        <iframe
+          src="https://www.youtube.com/embed/f_CkC3lh0Ps"
+          title="Dificultades para amamantar"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/f_CkC3lh0Ps" target="_blank" rel="noopener">Abrir video en YouTube</a>
+      <div class="section-heading">
+        <h2>Dificultades de la lactancia materna</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%2012/infografia.jpeg" alt="Infografía sobre dificultades frecuentes de la lactancia materna y cómo solicitar apoyo">
+      </figure>
+      <a class="download-button" href="tema%2012/Lactancia-materna-folleto-adicional.pdf" download="Folleto-adicional-lactancia-materna.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar folleto sobre lactancia materna
+      </a>
+      <a class="secondary-resource" href="tema%2012/Lactancia-materna-folleto-adicional.pdf" target="_blank" rel="noopener">Abrir folleto PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-thirteen" id="extraccion-conservacion-leche">
+      <div class="section-heading">
+        <h2>Extracción y conservación de leche materna</h2>
+        <p>Aprende a extraer, almacenar, descongelar y transportar leche de forma segura.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Orientar sobre la higiene, la extracción manual o con extractor y las medidas para conservar y transportar la leche materna de manera segura.</p>
+      </div>
+
+      <h3 class="subsection-title">¿Por qué extraer leche materna?</h3>
+      <p>La extracción puede ser útil cuando la madre necesita separarse temporalmente del bebé, volver al trabajo o facilitar que otra persona participe en la alimentación. La higiene, el uso de recipientes adecuados y la conservación a la temperatura correcta ayudan a reducir la contaminación y el desperdicio.</p>
+
+      <h3 class="subsection-title">Higiene antes de extraer</h3>
+      <ul>
+        <li>Lávate las manos con agua y jabón antes de tocar el pecho, el extractor o el recipiente.</li>
+        <li>Usa una superficie limpia y recipientes limpios, secos y aptos para alimentos.</li>
+        <li>Si usas extractor, lava las piezas que entran en contacto con la leche y sigue las instrucciones del fabricante.</li>
+        <li>No es necesario lavar el pecho de forma excesiva; mantén tu higiene habitual.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2013/imagen-higiene-extraccion.jpeg" alt="Lavado de manos antes de extraer leche materna">
+      </figure>
+
+      <h3 class="subsection-title">Formas de extracción</h3>
+      <p>La leche puede extraerse manualmente o con un extractor manual o eléctrico.</p>
+      <ol>
+        <li>Lávate las manos y busca una posición cómoda.</li>
+        <li>Coloca el pulgar y los dedos alrededor de la areola, formando una C, sin apretar el pezón.</li>
+        <li>Presiona suavemente hacia el tórax, comprime los dedos entre sí, suelta y repite rítmicamente sin deslizarlos sobre la piel.</li>
+        <li>Cambia la posición de los dedos alrededor de la areola y recoge la leche en un recipiente limpio.</li>
+      </ol>
+      <p>Con un extractor, ensambla las piezas limpias según las indicaciones del fabricante y usa una succión cómoda. La extracción no debe causar dolor; si aparece dolor persistente o una lesión, consulta a personal capacitado en lactancia.</p>
+      <figure class="document-image">
+        <img src="tema%2013/imagen-extraccion-manual.jpeg" alt="Pasos ilustrados para la extracción manual de leche">
+      </figure>
+
+      <h3 class="subsection-title">Recipientes y etiquetado</h3>
+      <ul>
+        <li>Usa bolsas diseñadas para almacenar leche materna o recipientes de vidrio o plástico aptos para alimentos, con tapa hermética.</li>
+        <li>Guarda porciones pequeñas para reducir el desperdicio y deja espacio libre en la parte superior si vas a congelar.</li>
+        <li>Etiqueta cada recipiente con la fecha y hora de extracción; añade el nombre del bebé si lo solicita la guardería o persona cuidadora.</li>
+        <li>Usa primero la leche que se extrajo antes y evita guardarla en la puerta del refrigerador o congelador.</li>
+      </ul>
+
+      <h3 class="subsection-title">Tiempos de conservación</h3>
+      <p>Estas recomendaciones del CDC son para leche destinada a bebés sanos nacidos a término. Si el bebé nació prematuro o tiene una condición médica, pide indicaciones específicas al equipo de salud.</p>
+      <div class="table-wrap" aria-label="Tiempos recomendados para conservar la leche materna">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de leche</th>
+              <th scope="col">Temperatura ambiente (25 °C o menos)</th>
+              <th scope="col">Refrigerador (4 °C)</th>
+              <th scope="col">Congelador (-18 °C o menos)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recién extraída</td>
+              <td>Hasta 4 horas</td>
+              <td>Hasta 4 días</td>
+              <td>6 meses es lo ideal; hasta 12 meses es aceptable</td>
+            </tr>
+            <tr>
+              <td>Descongelada</td>
+              <td>Usar dentro de 1 a 2 horas una vez a temperatura ambiente o entibiada</td>
+              <td>Hasta 24 horas desde que se descongeló por completo</td>
+              <td>No volver a congelar</td>
+            </tr>
+            <tr>
+              <td>Sobrante después de la toma</td>
+              <td>Usar dentro de las 2 horas posteriores a que el bebé termine</td>
+              <td>Usar dentro de las mismas 2 horas</td>
+              <td>No aplica; no volver a congelar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="document-image">
+        <img src="tema%2013/imagen-conservacion-leche.jpeg" alt="Recipientes etiquetados con leche materna almacenados en un refrigerador">
+      </figure>
+
+      <h3 class="subsection-title">Descongelación y transporte</h3>
+      <ul>
+        <li>Descongela primero la leche más antigua, de preferencia en el refrigerador o colocando el recipiente cerrado en agua tibia.</li>
+        <li>No uses microondas ni calientes la leche directamente en la estufa. Mezcla suavemente y comprueba la temperatura antes de ofrecerla.</li>
+        <li>Una vez descongelada por completo en el refrigerador, úsala dentro de 24 horas y no la vuelvas a congelar.</li>
+        <li>Para transportarla, coloca los recipientes cerrados y etiquetados en una bolsa térmica o hielera con paquetes de hielo congelados. En estas condiciones puede mantenerse fría hasta por 24 horas; refrigérala o congélala al llegar.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2013/imagen-transporte-leche.jpeg" alt="Hielera con paquetes de hielo para transportar leche materna">
+      </figure>
+
+      <h3 class="subsection-title">Preguntas frecuentes</h3>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Se puede extraer la leche con las manos?</summary>
+          <p>Sí. Puede realizarse manualmente con las manos limpias y una técnica suave, o con un extractor limpio.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Cómo se debe transportar la leche materna?</summary>
+          <p>En recipientes cerrados y etiquetados, dentro de una bolsa térmica o hielera con paquetes de hielo congelados.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Qué debes hacer antes de extraer leche y usar un extractor?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 13">
+            <button type="button" class="answer-button" data-correct="true">Lavarte las manos y comprobar que las piezas estén limpias y secas</button>
+            <button type="button" class="answer-button" data-correct="false">Aplicar jabón directamente sobre el pezón</button>
+            <button type="button" class="answer-button" data-correct="false">Usar cualquier bolsa doméstica para guardar la leche</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Cómo se transporta la leche extraída?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 13">
+            <button type="button" class="answer-button" data-correct="false">En un recipiente abierto y a temperatura ambiente</button>
+            <button type="button" class="answer-button" data-correct="true">En recipientes cerrados dentro de una hielera con paquetes de hielo</button>
+            <button type="button" class="answer-button" data-correct="false">Dejándola dentro de un automóvil caliente</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section infographic-section" id="extraccion-conservacion-infografia">
+      <h3 class="subsection-title">Extracción y conservación de leche</h3>
+      <div class="youtube-window" id="extraccion-conservacion-video">
+        <iframe
+          src="https://www.youtube.com/embed/-uGZWAGCQ0M"
+          title="Extracción y conservación de leche"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/-uGZWAGCQ0M" target="_blank" rel="noopener">Abrir video en YouTube</a>
+      <div class="section-heading">
+        <h2>Extracción y conservación de leche materna</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%2013/extraccion%20y%20conservacion%20de%20leche%20materna%20infografia.jpeg" alt="Infografía con recomendaciones para extraer, conservar y descongelar leche materna">
+      </figure>
+      <a class="download-button" href="tema%2013/Almacenamiento%20de%20la%20leche%20materna%20descargable.pdf" download="Almacenamiento-leche-materna.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar guía de almacenamiento de leche materna
+      </a>
+      <a class="secondary-resource" href="tema%2013/Almacenamiento%20de%20la%20leche%20materna%20descargable.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide topic-fourteen" id="revision-posnatal">
+      <div class="section-heading">
+        <h2>Revisión posnatal</h2>
+        <p>La atención de seguimiento ayuda a cuidar la recuperación de mamá y el bienestar del bebé.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Explicar qué se revisa en las consultas posnatales de la madre y del bebé, qué documentos pueden llevar y qué señales requieren atención inmediata.</p>
+      </div>
+
+      <h3 class="subsection-title">¿Qué es la revisión posnatal?</h3>
+      <div class="postnatal-intro">
+        <p>Es la atención de salud que se brinda a la madre y al recién nacido después del parto. Permite valorar la recuperación física y emocional de la madre, el crecimiento y bienestar del bebé, orientar sobre lactancia y cuidados, y detectar señales de alarma. Aunque ambas consultas pueden coordinarse el mismo día, mamá y bebé tienen registros y citas por separado.</p>
+        <figure class="document-image">
+          <img src="tema%2014/imagen-revision-posnatal.jpeg" alt="Personal de salud atendiendo a una madre y a su bebé después del parto">
+        </figure>
+      </div>
+
+      <div class="alarm-grid">
+        <details class="alarm-card">
+          <summary>Cita de la mamá</summary>
+          <p>El personal de salud puede valorar:</p>
+          <ul>
+            <li>Presión arterial, pulso, temperatura y estado general.</li>
+            <li>Sangrado posparto (loquios), cantidad y olor.</li>
+            <li>Mamas, lactancia y molestias.</li>
+            <li>Estado de ánimo, descanso y apoyo familiar.</li>
+            <li>Planificación familiar, anticoncepción posparto y salud sexual.</li>
+          </ul>
+          <figure class="document-image postnatal-lochia-image">
+            <img src="tema%2014/imagen-signos-vitales.jpeg" alt="Infografía sobre los loquios y su evolución después del parto">
+          </figure>
+        </details>
+        <details class="alarm-card">
+          <summary>Cita del bebé</summary>
+          <p>El personal de salud puede revisar:</p>
+          <ul>
+            <li>Peso, longitud, perímetro cefálico y estado general.</li>
+            <li>Respiración, temperatura y coloración.</li>
+            <li>Alimentación, agarre y frecuencia de las tomas.</li>
+            <li>Orina, evacuaciones, piel y ombligo.</li>
+            <li>Ictericia, vacunas, tamizajes y citas de seguimiento.</li>
+          </ul>
+          <figure class="document-image postnatal-baby-image">
+            <img src="tema%2014/imagen-revision-bebe.jpeg" alt="Icono de revisión de salud del recién nacido">
+          </figure>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Documentos que pueden llevar</h3>
+      <div class="alarm-grid">
+        <details class="alarm-card">
+          <summary>Mamá</summary>
+          <ul>
+            <li>Identificación oficial, si cuenta con ella.</li>
+            <li>Cartilla Nacional de Salud o carnet de citas.</li>
+            <li>Resumen de alta, resultados de estudios y recetas recientes.</li>
+            <li>Lista de medicamentos y datos de contacto.</li>
+          </ul>
+        </details>
+        <details class="alarm-card">
+          <summary>Bebé</summary>
+          <ul>
+            <li>Cartilla Nacional de Salud y carnet de citas.</li>
+            <li>Resumen de alta o nota de nacimiento.</li>
+            <li>Registro de vacunas y resultados de tamiz neonatal, si están disponibles.</li>
+            <li>Recetas e indicaciones recibidas.</li>
+          </ul>
+        </details>
+      </div>
+      <p>Confirma la fecha y hora con la unidad de salud. Si no tienes algún documento, no retrases una consulta urgente por buscarlo.</p>
+
+      <h3 class="subsection-title">Señales de alarma: acudir a urgencias</h3>
+      <div class="alarm-grid">
+        <details class="alarm-card">
+          <summary>En la mamá</summary>
+          <ul>
+            <li>Sangrado que empapa rápidamente una toalla sanitaria.</li>
+            <li>Fiebre de 38 °C o más, dolor de cabeza intenso o visión borrosa.</li>
+            <li>Dificultad para respirar, dolor de pecho, dolor abdominal intenso o desmayo.</li>
+            <li>Pensamientos de hacerse daño.</li>
+          </ul>
+        </details>
+        <details class="alarm-card">
+          <summary>En el bebé</summary>
+          <ul>
+            <li>Dificultad para respirar, coloración azulada, convulsiones o no despierta.</li>
+            <li>No puede alimentarse, tiene vómitos persistentes o temperatura muy baja.</li>
+            <li>Fiebre de 38 °C o más, especialmente si tiene menos de 3 meses.</li>
+            <li>Color amarillo de piel u ojos que aumenta.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="urgent-action">
+        <p>Ante una señal de alarma, no esperes a la cita programada: busca atención urgente o llama al 911. La fecha y hora de los controles rutinarios deben confirmarse con la unidad de salud.</p>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Cómo se registran las revisiones posnatales de mamá y bebé?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 14">
+            <button type="button" class="answer-button" data-correct="false">Siempre como una sola cita y un solo registro</button>
+            <button type="button" class="answer-button" data-correct="true">Con citas y registros separados, aunque se coordinen el mismo día</button>
+            <button type="button" class="answer-button" data-correct="false">Solo se registra la revisión del bebé</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Qué debes hacer si mamá o bebé presenta una señal de alarma?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 14">
+            <button type="button" class="answer-button" data-correct="false">Esperar a la próxima cita programada</button>
+            <button type="button" class="answer-button" data-correct="false">Buscar información y tratarlo en casa sin valoración</button>
+            <button type="button" class="answer-button" data-correct="true">Buscar atención urgente sin esperar a la cita</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section infographic-section" id="revision-posnatal-infografia">
+      <h3 class="subsection-title">Revisión posnatal</h3>
+      <div class="youtube-window" id="revision-posnatal-video">
+        <iframe
+          src="https://www.youtube.com/embed/3lGcDv9DIAo"
+          title="Revisión posnatal"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/3lGcDv9DIAo" target="_blank" rel="noopener">Abrir video en YouTube</a>
+      <div class="section-heading">
+        <h2>Revisión posnatal</h2>
+      </div>
+      <figure class="document-resource">
+        <img src="tema%2014/revision%20posnatal%20infografia.jpeg" alt="Infografía sobre revisión posnatal de la madre y del recién nacido">
+      </figure>
+      <a class="download-button" href="tema%2014/revision-posnatal-descargable.pdf" download="Revision-posnatal.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar guía de revisión posnatal
+      </a>
+      <a class="secondary-resource" href="tema%2014/revision-posnatal-descargable.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="content-section infographic-section" id="anticoncepcion-salud-sexual">
+      <div class="section-heading">
+        <h2>Anticoncepción y salud sexual</h2>
+        <p>¿Cómo cuidar tu salud sexual después del parto? Con información respetuosa sobre planificación familiar y decisiones informadas.</p>
+      </div>
+
+      <h3 class="subsection-title">¿Qué es la planificación familiar posparto?</h3>
+      <p>La planificación familiar posparto (PFPP) consiste en prevenir los embarazos no planificados y los intervalos muy cortos entre un embarazo y otro durante los primeros 12 meses después del parto. Su finalidad es ayudar a la mujer o a la pareja a elegir un método anticonceptivo de acuerdo con sus deseos reproductivos, iniciarlo y continuar utilizándolo, o cambiarlo cuando sea necesario. La atención debe continuar durante el segundo año y los siguientes, según la decisión de la mujer o la pareja.</p>
+
+      <h3 class="subsection-title">¿Por qué es importante?</h3>
+      <p>Después del parto, algunas mujeres pueden volver a quedar embarazadas antes de que regrese la menstruación. En mujeres que no amamantan, el embarazo puede producirse tan pronto como 45 días después del parto. Quienes no practican lactancia materna exclusiva también pueden quedar embarazadas antes del retorno de la menstruación. Por ello, no se debe esperar a que aparezca la primera regla para hablar sobre anticoncepción.</p>
+      <ul>
+        <li>Ayuda a evitar embarazos no planificados y a espaciar los embarazos.</li>
+        <li>Permite que cada mujer decida si desea tener más hijos o evitar futuros embarazos.</li>
+        <li>Contribuye a reducir riesgos asociados con intervalos muy cortos entre embarazos.</li>
+        <li>Favorece la salud de la madre y del recién nacido mediante orientación y acceso oportuno a métodos anticonceptivos.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2015/imagenes-word/image1.jpg" alt="Distintos métodos anticonceptivos, incluidos condones, pastillas y dispositivos intrauterinos" loading="lazy">
+      </figure>
+
+      <h3 class="subsection-title">Métodos anticonceptivos posparto</h3>
+      <div class="table-wrap" role="region" aria-label="Métodos anticonceptivos y momentos de uso señalados en el documento">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Método</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Momento de uso señalado en el documento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Condón</strong></td>
+              <td>Método de barrera incluido entre las opciones para todas las mujeres.</td>
+              <td>Puede iniciarse inmediatamente después del parto.</td>
+            </tr>
+            <tr>
+              <td><strong>DIU de cobre</strong></td>
+              <td>Dispositivo anticonceptivo intrauterino.</td>
+              <td>Puede colocarse inmediatamente o hasta 48 horas después del parto; otra opción es colocarlo cuando hayan transcurrido 4 semanas.</td>
+            </tr>
+            <tr>
+              <td><strong>MELA</strong></td>
+              <td>Método de amenorrea de lactancia, relacionado con la lactancia materna exclusiva.</td>
+              <td>Puede utilizarse hasta los 6 meses posparto si se cumplen sus criterios. Después se debe cambiar a otro método moderno, o antes si deja de cumplirse algún criterio.</td>
+            </tr>
+            <tr>
+              <td><strong>Métodos de progestina sola</strong></td>
+              <td>Incluyen inyecciones, implantes y píldoras de progestina sola.</td>
+              <td>En mujeres que amamantan, el documento señala su inicio a partir de la sexta semana. En quienes no amamantan, señala que pueden iniciarse inmediatamente después del parto.</td>
+            </tr>
+            <tr>
+              <td><strong>Anticonceptivos hormonales combinados</strong></td>
+              <td>Métodos que combinan estrógeno y progestina.</td>
+              <td>En mujeres que amamantan, el documento señala esperar hasta los 6 meses. En quienes no amamantan, indica que pueden iniciarse a partir de las 3 semanas.</td>
+            </tr>
+            <tr>
+              <td><strong>Esterilización femenina</strong></td>
+              <td>Método permanente mediante cierre de las trompas de Falopio.</td>
+              <td>Puede realizarse inmediatamente o hasta 4 días después del parto; también en cualquier momento después de 6 semanas. Requiere decisión voluntaria y consentimiento informado.</td>
+            </tr>
+            <tr>
+              <td><strong>Anticoncepción de emergencia</strong></td>
+              <td>Se incluye entre las opciones anticonceptivas posparto.</td>
+              <td>El documento señala su uso después de 4 semanas del parto.</td>
+            </tr>
+            <tr>
+              <td><strong>Diafragma o capuchón cervical</strong></td>
+              <td>Métodos de barrera que también se mencionan en el documento.</td>
+              <td>Pueden iniciarse después de 6 semanas del parto.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="subsection-title">Método de amenorrea de lactancia (MELA)</h3>
+      <figure class="document-image">
+        <img src="tema%2015/imagenes-word/image2.jpg" alt="Madre amamantando a su bebé" loading="lazy">
+      </figure>
+      <p>El MELA es una opción temporal relacionada con la lactancia materna exclusiva. La mujer que elige este método debe recibir información clara sobre sus criterios y sobre la necesidad de cambiar a otro método anticonceptivo moderno cuando el bebé cumpla 6 meses, o antes si deja de cumplir los criterios. La orientación debe realizarse con anticipación para que pueda elegir y organizar la transición.</p>
+
+      <h3 class="subsection-title">Salud sexual después del parto</h3>
+      <figure class="document-image">
+        <img src="tema%2015/imagenes-word/image3.jpg" alt="Acercamiento de una madre amamantando a su bebé" loading="lazy">
+      </figure>
+      <p>La reanudación de la actividad sexual debe abordarse durante la atención posparto, reconociendo que las expectativas y normas socioculturales pueden influir en cuándo se retoman las relaciones sexuales. Se recomienda ofrecer orientación sobre prácticas sexuales seguras, incluido el uso de condones, conversar sobre el retorno de la fertilidad y explicar las opciones anticonceptivas disponibles. El documento también menciona las infecciones de transmisión sexual (ITS) y la integración de la planificación familiar con los servicios relacionados con el VIH; no desarrolla una explicación amplia sobre todas las ITS, sus síntomas, diagnóstico o tratamiento.</p>
+
+      <h3 class="subsection-title">¿Cuándo debe brindarse la orientación?</h3>
+      <p>La planificación familiar no debe limitarse a una sola consulta. Se pueden aprovechar distintos contactos de la mujer con los servicios de salud para ofrecer información, orientación, métodos o derivaciones:</p>
+      <ul>
+        <li><strong>Control prenatal:</strong> conversar sobre los deseos de espaciar o limitar embarazos, explicar los métodos disponibles y permitir que la mujer considere sus opciones antes del parto.</li>
+        <li><strong>Trabajo de parto, parto y antes del alta:</strong> reforzar la orientación sobre anticoncepción, lactancia materna exclusiva y MELA; proporcionar el método elegido cuando corresponda y esté disponible.</li>
+        <li><strong>Atención puerperal:</strong> hablar sobre el retorno de la fertilidad, el espaciamiento de los embarazos, los métodos anticonceptivos y las prácticas sexuales seguras.</li>
+        <li><strong>Consultas del lactante e inmunizaciones:</strong> aprovechar las visitas de vacunación, nutrición y vigilancia del desarrollo para revisar las necesidades anticonceptivas y facilitar orientación o derivación.</li>
+      </ul>
+
+      <h3 class="subsection-title">Papel del personal de enfermería y del equipo de salud</h3>
+      <ul>
+        <li>Brindar información comprensible, respetuosa y sin presionar a la mujer para elegir un método determinado.</li>
+        <li>Escuchar sus deseos reproductivos y explicar las opciones disponibles, considerando la lactancia y el tiempo transcurrido desde el parto.</li>
+        <li>Orientar sobre el retorno de la fertilidad y aclarar que puede ocurrir antes de la primera menstruación.</li>
+        <li>Explicar la importancia de la lactancia materna exclusiva y los criterios del MELA cuando la mujer esté interesada en utilizarlo.</li>
+        <li>Facilitar el acceso al método elegido o realizar la derivación correspondiente cuando el servicio no lo proporcione.</li>
+        <li>Registrar la orientación, el método elegido, los servicios proporcionados y el seguimiento.</li>
+        <li>Mantener la continuidad de la atención durante las consultas posparto y las visitas de salud del lactante.</li>
+      </ul>
+      <figure class="document-image">
+        <img src="tema%2015/imagenes-word/image4.jpg" alt="Personal de salud orientando a una pareja sobre planificación familiar" loading="lazy">
+      </figure>
+      <figure class="document-image">
+        <img src="tema%2015/imagenes-word/image5.png" alt="La planificación familiar posparto permite cuidar la salud, tomar decisiones informadas y construir un futuro saludable" loading="lazy">
+      </figure>
+
+      <h3 class="subsection-title">Preguntas frecuentes</h3>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Puedo quedar embarazada antes de que regrese mi menstruación después del parto?</summary>
+          <p>Sí. La ovulación puede ocurrir antes de que vuelva el sangrado menstrual regular, a veces desde las 3 a 6 semanas tras el parto si no se da lactancia materna exclusiva. Por eso conviene iniciar o definir un método anticonceptivo antes de retomar las relaciones sexuales.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿La lactancia materna exclusiva protege por sí sola contra un nuevo embarazo?</summary>
+          <p>Solo bajo condiciones muy estrictas conocidas como MELA (método de amenorrea de lactancia). Si el bebé recibe fórmula o alimentos complementarios, si los intervalos entre tomas se alargan, si regresa la menstruación o pasan más de 6 meses, la protección disminuye y se necesita otro método moderno.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Cuándo es seguro retomar las relaciones sexuales y qué influye en el deseo o la comodidad?</summary>
+          <p>El documento recomienda esperar al menos hasta que cicatrice la zona del parto o cesárea y disminuya el sangrado posparto (lo que suele evaluarse alrededor de las 4 a 6 semanas, según indicación médica). La sequedad vaginal, el cansancio, los cambios hormonales y el temor al dolor son frecuentes; usar lubricante a base de agua o silicona, avanzar sin prisa y comunicar límites puede ayudar a prevenir molestias y cuidar la salud sexual. Consulta al personal de salud si tienes dudas o molestias.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Conclusión</h3>
+      <p>La anticoncepción y la salud sexual forman parte de la atención integral después del parto. La orientación oportuna permite que la mujer conozca el retorno de la fertilidad, valore los métodos disponibles y tome decisiones informadas sobre su vida reproductiva. La atención debe mantenerse desde el control prenatal hasta las consultas posparto y las visitas del lactante, con respeto a las decisiones de cada mujer y acceso a servicios de calidad.</p>
+
+      <h3 class="subsection-title">Anticoncepción y salud sexual</h3>
+      <div class="youtube-window" id="salud-sexual-video">
+        <iframe
+          src="https://www.youtube.com/embed/pEt1y9J-woc"
+          title="Anticoncepción y salud sexual"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/pEt1y9J-woc" target="_blank" rel="noopener">Abrir video en YouTube</a>
+
+      <h3 class="subsection-title">Infografía</h3>
+      <figure class="document-resource">
+        <img src="tema%2015/infografia%20.jpeg" alt="Infografía sobre anticoncepción y salud sexual">
+      </figure>
+      <h3 class="subsection-title">Material descargable</h3>
+      <a class="download-button" href="tema%2015/ANTICONCEPCI%C3%93N%20Y%20SALUD%20SEXUAL%20descargable.pdf" download="Anticoncepcion-y-salud-sexual.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar material de anticoncepción y salud sexual
+      </a>
+      <a class="secondary-resource" href="tema%2015/ANTICONCEPCI%C3%93N%20Y%20SALUD%20SEXUAL%20descargable.pdf" target="_blank" rel="noopener">Abrir PDF en una nueva pestaña</a>
+      <a class="secondary-resource" href="tema%2015/informacion%20de%20salud%20sexual.docx" download="Informacion-de-salud-sexual.docx">Descargar información de salud sexual</a>
+    </section>
+
+    <section class="guide topic-sixteen" id="cuidados-recien-nacido-casa">
+      <div class="section-heading">
+        <h2>Cuidados del recién nacido en casa</h2>
+        <p>Orientación para cuidar la higiene, alimentación y bienestar del bebé, y reconocer cuándo necesita atención médica.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo</h3>
+        <p>Explicar cuidados básicos que la familia puede realizar en casa y reconocer oportunamente situaciones que requieren valoración de salud.</p>
+      </div>
+
+      <div class="handwashing-intro">
+        <div class="handwashing-copy">
+          <h3 class="subsection-title">Higiene de manos</h3>
+          <p>Lavarse las manos antes y después de atender al bebé ayuda a prevenir infecciones. Mantén las uñas cortas y limpias; si las manos están visiblemente sucias, lávalas con agua y jabón.</p>
+          <h3 class="subsection-title">¿Cuándo lavarse las manos?</h3>
+          <ul>
+            <li>Antes de cargar, alimentar o cambiar al bebé.</li>
+            <li>Después de ir al baño, sonarse la nariz o toser.</li>
+            <li>Después de cambiar un pañal o limpiar evacuaciones.</li>
+            <li>Antes y después de limpiar el cordón umbilical.</li>
+            <li>Al regresar de la calle o tocar superficies sucias.</li>
+          </ul>
+        </div>
+        <figure class="document-image">
+          <img src="tema%2016/imagenes-word/higiene-de-manos.jpeg" alt="Ilustraciones de los pasos para lavarse las manos" loading="lazy">
+        </figure>
+      </div>
+      <h3 class="subsection-title">Pasos para lavarlas</h3>
+      <ol>
+        <li>Mójalas con agua corriente y aplica jabón.</li>
+        <li>Frota palmas, dorsos, entre los dedos, pulgares, uñas y muñecas durante al menos 20 segundos.</li>
+        <li>Enjuágalas bien y sécalas con una toalla limpia o desechable.</li>
+      </ol>
+
+      <h3 class="subsection-title">Cambio seguro del pañal</h3>
+      <p>El cambio frecuente del pañal mantiene la piel limpia y ayuda a prevenir irritaciones y rozaduras. La orina y las evacuaciones pueden permanecer en contacto con la piel y causar enrojecimiento o molestias.</p>
+      <details class="faq-card faq-toggle procedure-toggle">
+        <summary>Procedimiento</summary>
+        <ol>
+          <li>Preparar el pañal limpio, agua, algodón o paño suave y una toalla.</li>
+          <li>Colocar al bebé boca arriba sobre una superficie firme y segura. Mantener siempre una mano cerca y nunca dejarlo solo en una superficie elevada.</li>
+          <li>Retirar las evacuaciones de adelante hacia atrás, especialmente en las niñas.</li>
+          <li>Limpiar suavemente los pliegues y la zona genital.</li>
+          <li>Secar sin frotar, colocar el pañal limpio y ajustarlo sin apretar demasiado.</li>
+          <li>Desechar el pañal sucio, limpiar el área y lavarse las manos.</li>
+        </ol>
+      </details>
+      <p><strong>Recomendaciones:</strong> Cambiar el pañal cuando esté mojado o sucio y de inmediato después de evacuar. Si aparece irritación persistente, heridas o secreción, consultar al personal de salud. Evitar polvos, perfumes y remedios caseros.</p>
+
+      <h3 class="subsection-title">Baño del recién nacido</h3>
+      <div class="bathing-layout">
+        <div class="bathing-copy">
+          <p>Prepara todo antes de comenzar y mantén un ambiente cálido para que el bebé no se enfríe. Usa agua tibia y jabón neutro según las indicaciones del personal de salud.</p>
+          <ul>
+            <li>Comprueba la temperatura del agua; no debe estar caliente.</li>
+            <li>Sostén firmemente la cabeza y el cuello durante el baño. Limpia primero la cara y la cabeza, y después el resto del cuerpo.</li>
+            <li>Enjuaga el jabón y seca con una toalla suave, prestando atención a los pliegues.</li>
+            <li>Vístelo al terminar para conservar su temperatura.</li>
+            <li>Nunca dejes al bebé solo en el agua, ni siquiera por unos segundos.</li>
+          </ul>
+        </div>
+        <div class="bathing-images">
+          <figure class="document-image">
+            <img src="tema%2016/imagenes-word/bano-recien-nacido.jpeg" alt="Persona adulta bañando con cuidado a un recién nacido" loading="lazy">
+          </figure>
+          <figure class="document-image">
+            <img src="tema%2016/imagenes-word/temperatura-del-bano.png" alt="Infografía con recomendaciones de temperatura y seguridad para el baño del bebé" loading="lazy">
+          </figure>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Cuidado del cordón umbilical</h3>
+      <div class="topic-image-layout">
+        <div>
+          <p>El muñón se seca y se desprende por sí solo, generalmente entre los 7 y 14 días. Mientras tanto, mantenlo limpio y seco.</p>
+          <ul>
+            <li>Lávate las manos antes de tocar la zona. Si se ensucia, límpiala suavemente según las indicaciones recibidas y sécala bien.</li>
+            <li>Dobla el pañal hacia abajo para que no cubra ni roce el ombligo.</li>
+            <li>No jales el cordón ni pongas monedas, vendas, fajeros, algodón, aceites, polvos o remedios caseros.</li>
+            <li>Busca atención si el enrojecimiento se extiende, hay hinchazón, pus, secreción con mal olor, fiebre o el bebé se observa decaído.</li>
+          </ul>
+        </div>
+        <figure class="document-image topic-sixteen-image">
+          <img src="tema%2016/imagenes-word/cuidado-cordon-umbilical.jpg" alt="Limpieza cuidadosa del ombligo del recién nacido" loading="lazy">
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">Prevención de infecciones</h3>
+      <div class="topic-image-layout">
+        <ul>
+          <li>Lávate las manos antes de atender al bebé y mantén limpios sus utensilios, ropa, superficies y lugar donde duerme.</li>
+          <li>Evita que personas con fiebre, tos, gripe u otros síntomas infecciosos carguen o besen al bebé.</li>
+          <li>No permitas que le besen la cara o las manos.</li>
+          <li>Mantén sus vacunas al día de acuerdo con las indicaciones de salud.</li>
+          <li>Favorece la lactancia materna exclusiva durante los primeros seis meses, cuando sea posible y de acuerdo con la orientación sanitaria.</li>
+        </ul>
+        <figure class="document-image topic-sixteen-image">
+          <img src="tema%2016/imagenes-word/prevencion-infecciones.jpg" alt="Limpieza de superficies y objetos para reducir el riesgo de infecciones" loading="lazy">
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">Alimentación y seguimiento del bebé</h3>
+      <div class="topic-image-layout">
+        <ul>
+          <li>Ofrece el pecho cuando el bebé lo pida; una referencia frecuente es de 8 a 12 tomas al día. La lactancia materna exclusiva durante los primeros seis meses significa no ofrecer agua ni té; si se necesita un suplemento, sigue la orientación del personal de salud.</li>
+          <li>Observa un buen agarre: boca bien abierta, labios hacia afuera y succión efectiva.</li>
+          <li>Acude a la primera revisión entre los 3 y 5 días de nacido, y después según las indicaciones recibidas. Lleva la Cartilla Nacional de Salud.</li>
+          <li>En las revisiones pueden valorar peso, talla, temperatura, color de piel, alimentación y cordón umbilical.</li>
+          <li>Pregunta en tu centro de salud por los tamices metabólico, auditivo y visual, y sigue el esquema de vacunas. El material indica BCG y hepatitis B al nacer y tamiz metabólico a los 3–5 días.</li>
+          <li>Solicita orientación si el bebé no se alimenta bien, moja menos pañales de lo habitual o presenta cambios preocupantes. Sigue las indicaciones individualizadas, especialmente si nació prematuro o tuvo complicaciones.</li>
+        </ul>
+        <figure class="document-image topic-sixteen-image">
+          <img src="tema%2016/imagenes-word/consultas-seguimiento.jpg" alt="Madre y recién nacido durante una consulta de seguimiento" loading="lazy">
+        </figure>
+      </div>
+
+      <h3 class="subsection-title">También cuida a mamá</h3>
+      <ul>
+        <li>Descansa cuando el bebé duerma, toma agua y procura una alimentación variada con frutas, verduras y proteína.</li>
+        <li>Mantén limpia y seca la herida, si hubo cesárea o episiotomía, y sigue las indicaciones recibidas.</li>
+        <li>El sangrado después del parto (loquios) suele disminuir poco a poco. Busca atención si es muy abundante, tiene coágulos grandes o mal olor.</li>
+        <li>Orina y evacúa con normalidad; evita aguantar las ganas.</li>
+        <li>Busca atención urgente ante fiebre de 38 °C o más, dolor fuerte en el vientre o la herida, dolor al orinar, pecho rojo y muy doloroso, mareo, dolor de cabeza intenso o visión borrosa.</li>
+        <li>La tristeza muy intensa, el llanto constante o no querer cuidar al bebé también requieren apoyo y valoración.</li>
+      </ul>
+
+      <h3 class="subsection-title">Signos de alarma en el recién nacido</h3>
+      <div class="alarm-grid">
+        <details class="alarm-card faq-toggle">
+          <summary>Busca valoración médica urgente si presenta:</summary>
+          <ul>
+            <li>Fiebre o temperatura corporal anormalmente baja.</li>
+            <li>Dificultad para respirar, pausas respiratorias o coloración azulada de labios o piel.</li>
+            <li>Rechazo del alimento, succión débil o dificultad para alimentarse.</li>
+            <li>Somnolencia excesiva, dificultad para despertarlo, debilidad o falta de respuesta.</li>
+          </ul>
+        </details>
+        <details class="alarm-card faq-toggle">
+          <summary>También requiere atención si presenta:</summary>
+          <ul>
+            <li>Convulsiones, vómitos persistentes o abdomen muy distendido.</li>
+            <li>Color amarillo de piel u ojos que aumenta, especialmente junto con otros síntomas.</li>
+            <li>Llanto inconsolable o irritabilidad intensa.</li>
+            <li>Enrojecimiento, hinchazón o secreción con mal olor alrededor del cordón umbilical.</li>
+          </ul>
+        </details>
+      </div>
+      <figure class="document-image topic-sixteen-image">
+        <img src="tema%2016/imagenes-word/signos-alarma-recien-nacido.jpg" alt="Personal de salud toma la temperatura de un recién nacido" loading="lazy">
+      </figure>
+      <div class="urgent-action">
+        <p>Si tiene dificultad para respirar, coloración azulada, convulsiones, no responde o parece gravemente enfermo, acude a urgencias o solicita ayuda de emergencia de inmediato. No le des medicamentos ni remedios caseros sin indicación profesional.</p>
+      </div>
+      <p>La vigilancia continúa después del alta. Ante cualquier signo de alarma, busca atención médica y no esperes a la siguiente consulta programada.</p>
+
+      <h3 class="subsection-title">Acciones clave para cada día</h3>
+      <ol>
+        <li>Ofrece el pecho cuando el bebé lo pida y consulta si tienes dudas sobre el agarre.</li>
+        <li>Mantén el cordón limpio y seco; no lo jales.</li>
+        <li>Cuida también la recuperación de mamá: descanso, agua y alimentación variada.</li>
+        <li>Vigila los signos de alarma en mamá y bebé.</li>
+        <li>Acude a las revisiones indicadas y sigue la Cartilla Nacional de Salud.</li>
+      </ol>
+
+      <h3 class="subsection-title">Preguntas frecuentes</h3>
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Cada cuánto le doy pecho a mi bebé?</summary>
+          <p>Ofrécele el pecho cuando lo pida; como referencia, suele tomar de 8 a 12 veces al día. Durante los primeros seis meses, la lactancia exclusiva significa no ofrecer agua, té ni fórmula, salvo indicación del personal de salud.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Cuándo se cae el cordón umbilical?</summary>
+          <p>Generalmente entre los 7 y 14 días. No lo jales; mantenlo limpio y seco. Si huele mal, se enrojece o se hincha, busca valoración médica.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Es normal el sangrado después del parto?</summary>
+          <p>Los loquios son un sangrado que suele disminuir poco a poco. Si es muy abundante, tiene coágulos grandes o mal olor, busca atención médica.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Preguntas de comprensión</h3>
+      <div class="faq-list">
+        <article class="faq-card comprehension-card">
+          <h3>1. ¿Cuál es una señal de alarma en un recién nacido?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la primera pregunta del tema 16">
+            <button type="button" class="answer-button" data-correct="false">Dormir después de alimentarse y despertar con normalidad</button>
+            <button type="button" class="answer-button" data-correct="true">Tener dificultad para respirar o no responder</button>
+            <button type="button" class="answer-button" data-correct="false">Que el cordón se desprenda por sí solo</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+        <article class="faq-card comprehension-card">
+          <h3>2. ¿Qué vacunas señala el material para el nacimiento y cuándo se realiza el tamiz metabólico?</h3>
+          <div class="answer-options" role="group" aria-label="Opciones de la segunda pregunta del tema 16">
+            <button type="button" class="answer-button" data-correct="true">BCG y hepatitis B al nacer; tamiz metabólico entre los 3 y 5 días</button>
+            <button type="button" class="answer-button" data-correct="false">Solo BCG al mes; tamiz metabólico al cumplir un año</button>
+            <button type="button" class="answer-button" data-correct="false">No se aplican vacunas al nacer ni se realizan tamices</button>
+          </div>
+          <p class="answer-feedback" aria-live="polite"></p>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Cuidados en casa</h3>
+      <div class="youtube-window" id="cuidados-recien-nacido-video">
+        <iframe
+          src="https://www.youtube.com/embed/U0NbmHskjys"
+          title="Cuidados del recién nacido en casa"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/U0NbmHskjys" target="_blank" rel="noopener">Abrir video en YouTube</a>
+
+      <h3 class="subsection-title">Diapositivas</h3>
+      <div class="slide-viewer" id="cuidados-recien-nacido-presentation">
+        <div class="slide-frame">
+          <button class="slide-image-button" type="button" aria-label="Avanzar a la siguiente diapositiva">
+            <img class="slide-viewer-image" src="tema%2016/diapositivas/diapositiva-01.png" alt="Diapositiva 1: Cuidados en casa">
+          </button>
+        </div>
+        <div class="slide-controls">
+          <button class="slide-control-button slide-viewer-previous" type="button" aria-label="Diapositiva anterior">Anterior</button>
+          <p aria-live="polite">Diapositiva <span class="slide-viewer-number">1</span> de 6</p>
+          <button class="slide-control-button slide-viewer-next" type="button" aria-label="Siguiente diapositiva">Siguiente</button>
+        </div>
+      </div>
+      <p class="secondary-resource">Haz clic en la diapositiva o en “Siguiente” para avanzar.</p>
+
+      <h3 class="subsection-title">Materiales descargables</h3>
+      <a class="download-button" href="tema%2016/cuidados-recien-nacido-en-casa.pdf" download="Cuidados-recien-nacido-en-casa.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar guía de cuidados en casa
+      </a>
+      <a class="secondary-resource" href="tema%2016/cuidados-recien-nacido-en-casa.pdf" target="_blank" rel="noopener">Abrir guía PDF en una nueva pestaña</a>
+      <a class="secondary-resource" href="tema%2016/diapositivas-cuidados-recien-nacido.pptx" download="Diapositivas-cuidados-recien-nacido.pptx">Descargar presentación de diapositivas</a>
+    </section>
+
+    <section class="guide" id="sueno-seguro">
+      <div class="section-heading">
+        <h2>Sueño seguro del recién nacido</h2>
+        <p>Prepara un espacio de descanso firme, despejado y separado de la cama adulta para reducir riesgos durante el sueño.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo educativo</h3>
+        <p>Reconocer las medidas que ayudan a prevenir asfixia, atrapamiento y otros riesgos relacionados con el sueño del bebé.</p>
+      </div>
+
+      <h3 class="subsection-title">Posición y superficie para dormir</h3>
+      <p>Coloca al bebé boca arriba cada vez que lo acuestes, tanto de día como de noche, durante su primer año, salvo que un profesional de salud indique otra cosa por una condición médica específica. Mantén su cabeza y cara descubiertas.</p>
+      <ul>
+        <li>Usa una cuna, moisés o corral de seguridad con colchón firme, plano y horizontal, cubierto solo con una sábana ajustable.</li>
+        <li>Comprueba que el colchón encaje bien y no deje espacios donde el bebé pueda quedar atrapado.</li>
+        <li>Mantén el espacio de sueño vacío: sin almohadas, cojines, cobijas sueltas, edredones, protectores acolchados, peluches ni nidos.</li>
+        <li>No uses superficies inclinadas, sillones, sofás, camas de adultos, cuñas ni posicionadores para dormir.</li>
+        <li>El tiempo boca abajo es solo cuando el bebé está despierto y bajo supervisión directa.</li>
+      </ul>
+
+      <h3 class="subsection-title">Habitación compartida, cama separada</h3>
+      <p>Se recomienda que el bebé duerma en la habitación de sus cuidadores, cerca de la cama, pero en su propia cuna o moisés. Esta medida es especialmente importante durante los primeros seis meses.</p>
+      <ul>
+        <li>Después de alimentarlo o consolarlo en la cama, regrésalo a su superficie de sueño antes de que la persona adulta se duerma.</li>
+        <li>No te duermas con el bebé sobre el pecho, en la cama, en un sofá ni en un sillón.</li>
+      </ul>
+
+      <h3 class="subsection-title">Ropa, temperatura y otras medidas protectoras</h3>
+      <ul>
+        <li>Viste al bebé según el ambiente; como orientación, puede usar una capa más que una persona adulta. Evita abrigarlo en exceso y no le cubras la cabeza mientras duerme.</li>
+        <li>Si usas un saco de dormir, elige la talla adecuada, sin peso añadido, y que permita mover libremente las caderas y las piernas.</li>
+        <li>Sudoración, pecho muy caliente o enrojecimiento pueden indicar demasiado abrigo.</li>
+        <li>Evita la exposición al humo de tabaco y nicotina. La lactancia materna es una medida protectora; ofrece apoyo y sigue la orientación del personal de salud.</li>
+        <li>Si la lactancia ya está establecida, se puede ofrecer un chupón al dormir; no lo fuerces ni lo sujetes con cordones o cadenas.</li>
+      </ul>
+
+      <div class="alarm-grid">
+        <details class="alarm-card faq-toggle">
+          <summary>Antes de cada sueño, revisa que:</summary>
+          <ul>
+            <li>El bebé esté boca arriba y con la cara descubierta.</li>
+            <li>El colchón sea firme, plano y esté bien ajustado.</li>
+            <li>La cuna esté despejada y no haya cables, cordones ni objetos colgantes cerca.</li>
+          </ul>
+        </details>
+        <details class="alarm-card faq-toggle">
+          <summary>Evita estas prácticas:</summary>
+          <ul>
+            <li>Acostarlo de lado o boca abajo para dormir.</li>
+            <li>Usar almohadas, cobijas gruesas, peluches o protectores acolchados en la cuna.</li>
+            <li>Elevar el colchón o utilizar productos que prometen mantener una posición sin indicación médica.</li>
+            <li>Dejarlo dormir habitualmente en sillones, sofás o asientos fuera del traslado.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿El bebé puede dormir de lado?</summary>
+          <p>Para dormir, colócalo boca arriba. Si ya puede girarse en ambos sentidos, sigue acostándolo inicialmente boca arriba y mantén la cuna despejada.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Puedo compartir la cama con mi bebé?</summary>
+          <p>Comparte la habitación, no la cama. Utiliza una cuna o moisés independiente y devuelve al bebé a su espacio antes de que la persona adulta se duerma.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Sueño seguro</h3>
+      <div class="youtube-window" id="sueno-seguro-video">
+        <iframe
+          src="https://www.youtube.com/embed/zLoRpYVjs0M"
+          title="Sueño seguro del recién nacido"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/zLoRpYVjs0M" target="_blank" rel="noopener">Abrir video en YouTube</a>
+
+      <h3 class="subsection-title infographic-section-title">Sueño seguro</h3>
+      <figure class="document-resource">
+        <img src="tema%2017/sue%C3%B1o%20seguro%20infografia.jpeg" alt="Infografía con recomendaciones para el sueño seguro del bebé">
+      </figure>
+
+      <h3 class="subsection-title">Material descargable</h3>
+      <a class="download-button" href="tema%2017/folleto%20del%20sue%C3%B1o%20seguro%20descargable.pdf" download="Folleto-sueno-seguro.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar folleto de sueño seguro
+      </a>
+      <a class="secondary-resource" href="tema%2017/folleto%20del%20sue%C3%B1o%20seguro%20descargable.pdf" target="_blank" rel="noopener">Abrir folleto PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="guide" id="senales-alarma-bebe">
+      <div class="section-heading">
+        <h2>Señales de alarma del bebé</h2>
+        <p>Identifica cambios en la respiración, alimentación, temperatura, color o respuesta del recién nacido y busca atención a tiempo.</p>
+      </div>
+
+      <div class="objective-card">
+        <h3>Objetivo educativo</h3>
+        <p>Reconocer señales que requieren valoración médica y saber cómo actuar sin retrasar la atención ni recurrir a remedios caseros.</p>
+      </div>
+
+      <div class="urgent-action">
+        <p>Si el bebé tiene dificultad para respirar, labios o lengua azulados, convulsiones, no responde o parece gravemente enfermo, llama al 911 en México o acude inmediatamente a urgencias. No esperes a la siguiente consulta.</p>
+      </div>
+
+      <h3 class="subsection-title">Busca valoración urgente si:</h3>
+      <ul>
+        <li>Respira con dificultad, presenta pausas o jadea.</li>
+        <li>Tiene fiebre de 38 °C o más, medida con termómetro, o temperatura menor de 36 °C, especialmente si está decaído o se alimenta mal.</li>
+        <li>No puede alimentarse, tiene succión débil, vomita repetidamente o moja muchos menos pañales de lo habitual.</li>
+        <li>Está muy decaído, flácido, cuesta mucho despertarlo o no responde como de costumbre.</li>
+      </ul>
+      <h3 class="subsection-title">Mientras llega la ayuda</h3>
+      <ul>
+        <li>Mantén al bebé acompañado y observa su respiración, color y respuesta, sin retrasar el traslado.</li>
+        <li>No le des medicamentos, antibióticos, tés, gotas ni remedios caseros sin indicación profesional.</li>
+        <li>Comunica cuándo comenzaron los síntomas, la temperatura medida, cómo se alimentó y cuántos pañales mojó.</li>
+      </ul>
+
+      <h3 class="subsection-title">Otras señales de alarma</h3>
+      <div class="alarm-grid">
+        <details class="alarm-card faq-toggle">
+          <summary>Respiración y coloración</summary>
+          <ul>
+            <li>Respiración persistentemente rápida, hundimiento entre o debajo de las costillas, aleteo nasal o quejido repetido.</li>
+            <li>Labios, lengua o cara azulados o grisáceos requieren atención de emergencia.</li>
+            <li>Palidez marcada o color amarillo que aparece en las primeras 24 horas, aumenta rápidamente o llega a palmas y plantas requiere valoración.</li>
+          </ul>
+        </details>
+        <details class="alarm-card faq-toggle">
+          <summary>Alimentación y eliminación</summary>
+          <ul>
+            <li>Rechaza el pecho o biberón, succiona débilmente o no coordina succión y deglución.</li>
+            <li>Vómitos repetidos, vómito verde o con sangre, abdomen muy distendido o sangre en las evacuaciones.</li>
+            <li>Orina mucho menos de lo habitual o pasa un periodo prolongado sin mojar pañales.</li>
+          </ul>
+        </details>
+        <details class="alarm-card faq-toggle">
+          <summary>Temperatura y respuesta</summary>
+          <ul>
+            <li>Fiebre de 38 °C o más en un recién nacido: acude inmediatamente a valoración médica.</li>
+            <li>Temperatura menor de 36 °C, bebé frío acompañado de decaimiento o mala alimentación.</li>
+            <li>Somnolencia extrema, dificultad para despertarlo, flacidez, falta de respuesta, rigidez o convulsiones.</li>
+          </ul>
+        </details>
+        <details class="alarm-card faq-toggle">
+          <summary>Otros cambios que requieren valoración</summary>
+          <ul>
+            <li>Enrojecimiento que se extiende alrededor del ombligo, pus, mal olor o inflamación.</li>
+            <li>Secreción abundante en los ojos, párpados muy inflamados o mollera hundida o abombada junto con otros síntomas.</li>
+            <li>Llanto débil, agudo persistente o inconsolable, irritabilidad intensa o cualquier empeoramiento rápido.</li>
+          </ul>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Qué hacer ante una señal de alarma</h3>
+      <ol>
+        <li>Solicita orientación médica de inmediato; ante dificultad respiratoria, color azulado, convulsiones o falta de respuesta, llama al 911 o acude a urgencias.</li>
+        <li>No pruebes remedios caseros ni administres medicamentos sin indicación profesional.</li>
+        <li>Lleva la Cartilla Nacional de Salud y comunica los cambios observados y cuándo comenzaron.</li>
+        <li>Si tienes dudas sobre la gravedad, es más seguro pedir atención profesional inmediata.</li>
+      </ol>
+
+      <div class="faq-list">
+        <details class="faq-card faq-toggle">
+          <summary>¿Qué temperatura requiere atención urgente?</summary>
+          <p>En un recién nacido, una temperatura de 38 °C o más requiere valoración médica urgente. Mídela con un termómetro y comunica el resultado; no le des medicamentos sin indicación.</p>
+        </details>
+        <details class="faq-card faq-toggle">
+          <summary>¿Debo esperar si el bebé tiene labios azulados o convulsiones?</summary>
+          <p>No. Llama al 911 en México o acude de inmediato al servicio de urgencias. No introduzcas objetos en la boca durante una convulsión ni retrases el traslado.</p>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Señales de alarma del bebé</h3>
+      <div class="youtube-window" id="senales-alarma-bebe-video">
+        <iframe
+          src="https://www.youtube.com/embed/9m_1EBW3YC4"
+          title="Señales de alarma del bebé"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <a class="youtube-link" href="https://youtu.be/9m_1EBW3YC4" target="_blank" rel="noopener">Abrir video en YouTube</a>
+
+      <h3 class="subsection-title infographic-section-title">Señales de alarma</h3>
+      <figure class="document-resource">
+        <img src="tema%2018/se%C3%B1ales%20de%20alarma%20en%20el%20bebe%20infografia%20.jpeg" alt="Infografía con señales de alarma en un recién nacido y recomendación de buscar atención">
+      </figure>
+
+      <h3 class="subsection-title">Material descargable</h3>
+      <a class="download-button" href="tema%2018/folleto%20se%C3%B1ales%20de%20alarma%20del%20bebe%20descargable.pdf" download="Folleto-senales-de-alarma-del-bebe.pdf">
+        <span aria-hidden="true">↓</span>
+        Descargar folleto de señales de alarma
+      </a>
+      <a class="secondary-resource" href="tema%2018/folleto%20se%C3%B1ales%20de%20alarma%20del%20bebe%20descargable.pdf" target="_blank" rel="noopener">Abrir folleto PDF en una nueva pestaña</a>
+    </section>
+
+    <section class="content-section references" id="referencias">
+      <div class="section-heading">
+        <p class="eyebrow">Referencias y revisión</p>
+        <h2>Fuentes de información</h2>
+      </div>
+      <ul>
+        <li>Secretaría de Salud de Chiapas. Ficha técnica: Hospital General Huixtla (CLUES CSIMB001073). <a href="https://saludchiapas.gob.mx/unidades-medicas/CSIMB001073" target="_blank" rel="noopener">Ver ficha</a></li>
+        <li>Secretaría de Salud de Chiapas. Ficha técnica: Centro de Salud Urbano Huixtla (CLUES CSIMB001085). <a href="https://www.saludchiapas.gob.mx/unidades-medicas/CSIMB001085" target="_blank" rel="noopener">Ver ficha</a></li>
+        <li>IMSS-Bienestar. Directorio de módulos y unidades, referencia de domicilio del Hospital General Huixtla. <a href="https://imssbienestar.gob.mx/" target="_blank" rel="noopener">Consultar directorio</a></li>
+        <li>Secretaría de Salud, Centro Nacional de Equidad de Género y Salud Reproductiva. Señales de alarma durante el embarazo. <a href="https://www.gob.mx/salud/acciones-y-programas/senales-de-alarma-durante-elembarazo-cnegsr" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Secretaría de Salud, Centro Nacional de Equidad de Género y Salud Reproductiva. Señales de alarma durante el puerperio o cuarentena. <a href="https://www.gob.mx/salud/cnegssr/acciones-y-programas/senales-dealarma-durante-el-puerperio-o-cuarentena" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Instituto Mexicano del Seguro Social. Guía para el Cuidado de la Salud Familiar, 2023. <a href="https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/Guia-Cuidado-Salud-Familiar-2023.pdf" target="_blank" rel="noopener">Ver guía</a></li>
+        <li>Diario Oficial de la Federación. NOM-007-SSA2-2016, para la atención de la mujer durante el embarazo, parto y puerperio. <a href="https://sidof.segob.gob.mx/notas/docFuente/5432289" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Hospital General “Dr. Manuel Gea González”. Plan de alta para la persona durante el puerperio quirúrgico (Cesárea). Ciudad de México, México: Secretaría de Salud.</li>
+        <li>Organización Mundial de la Salud. (2022). Recomendaciones de la OMS sobre cuidados maternos y neonatales para una experiencia posnatal positiva. Ginebra, Suiza: Organización Mundial de la Salud.</li>
+        <li>Organización Panamericana de la Salud. (2022). La OMS insta a ofrecer atención de calidad a las mujeres y los recién nacidos en las primeras semanas cruciales después del parto. <a href="https://www.paho.org/es/noticias/30-3-2022-oms-insta-ofrecer-atencion-calidad-mujeres-recien-nacidos-primeras-semanas" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Osakidetza. (2018). Atención al puerperio. Vitoria-Gasteiz, España: Administración de la Comunidad Autónoma del País Vasco.</li>
+        <li>Secretaría de Salud. (2016). Norma Oficial Mexicana NOM-007-SSA2-2016, para la atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida. Diario Oficial de la Federación. <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5432289" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Berríos-Torres, S. I., et al. (2017). Centers for Disease Control and Prevention guideline for the prevention of surgical site infection. JAMA Surgery, 152(8), 784–791. <a href="https://doi.org/10.1001/jamasurg.2017.0904" target="_blank" rel="noopener">Consultar referencia</a></li>
+        <li>Organización Mundial de la Salud. (2016). La OMS recomienda 29 formas de detener las infecciones quirúrgicas y evitar microorganismos multirresistentes. <a href="https://www.who.int/es/news-room/detail/03-11-2016-who-recommends-29-ways-to-stop-surgical-infections-and-avoid-superbugs" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Organización Mundial de la Salud. (2018). Global guidelines for the prevention of surgical site infection. Ginebra, Suiza: Organización Mundial de la Salud.</li>
+        <li>Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado. (2011). Guía de práctica clínica ISSSTE-527-2011 para la infección en herida quirúrgica poscesárea.</li>
+        <li>Universidad de Chile. (s.f.). Infección de herida operatoria en el puerperio. Síntesis de conocimientos. <a href="https://sintesis.med.uchile.cl/programas-ministeriales/14594-4-infeccion-de-herida-operatoria-en-el-puerperio" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Secretaría de Salud. Norma Oficial Mexicana NOM-007-SSA2-2016, para la atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida. <a href="https://www.dof.gob.mx/nota_detalle.php?codigo=5432289&fecha=07/04/2016" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>World Health Organization. (2022). WHO recommendations on maternal and newborn care for a positive postnatal experience. <a href="https://www.who.int/publications/i/item/9789240045989" target="_blank" rel="noopener">Consultar publicación</a></li>
+        <li>National Library of Medicine. Drugs and Lactation Database (LactMed). <a href="https://www.ncbi.nlm.nih.gov/books/NBK501922/" target="_blank" rel="noopener">Consultar LactMed</a></li>
+        <li>Centers for Disease Control and Prevention. Urgent maternal warning signs. <a href="https://www.cdc.gov/hearher/maternal-warning-signs/index.html" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>World Health Organization. WHO guidelines on physical activity and sedentary behaviour. Ginebra: WHO; 2020. <a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener">Consultar publicación</a></li>
+        <li>World Health Organization. Breastfeeding [Internet]. Ginebra: OMS; 2024. <a href="https://www.who.int/news-room/questions-and-answers/item/breastfeeding" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Instituto Mexicano del Seguro Social. Importancia de la lactancia materna. <a href="https://www.imss.gob.mx/_maternidad2/eres-mama/lactancia-materna" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Instituto Mexicano del Seguro Social. ¿Cómo reconocer que tu bebé tiene hambre? <a href="https://www.imss.gob.mx/maternidad/lactancia-materna/reconocer-bebe-hambre" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Fondo de las Naciones Unidas para la Infancia. Posiciones habituales para amamantar a un bebé. <a href="https://www.unicef.org/parenting/es/alimentacion-nutricion/posiciones-para-amamantar" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Mitchell KB, Johnson HM, Rodríguez JM, et al. Academy of Breastfeeding Medicine Clinical Protocol #36: The Mastitis Spectrum, Revised 2022. Breastfeed Med. 2022;17(5):360-376. <a href="https://doi.org/10.1089/bfm.2022.29207.kbm" target="_blank" rel="noopener">Consultar referencia</a></li>
+        <li>Centers for Disease Control and Prevention. Breast milk storage and preparation. <a href="https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Centers for Disease Control and Prevention. Breast milk storage questions and answers. <a href="https://www.cdc.gov/breastfeeding/php/guidelines-recommendations/faqs.html" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>UNICEF. Breastfeeding when you return to work. <a href="https://www.unicef.org/parenting/food-nutrition/breastfeeding-workplace" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Organización Mundial de la Salud. Recomendaciones sobre atención posnatal de la madre y el recién nacido. <a href="https://www.who.int/es/publications/i/item/9789240045989" target="_blank" rel="noopener">Consultar publicación</a></li>
+        <li>Instituto Mexicano del Seguro Social. El bebé en casa. <a href="https://www.imss.gob.mx/_maternidad2/eres-mama/cuidados-bebe" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Moon, R. Y., Carlin, R. F., Hand, I., et al. (2022). Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment. Pediatrics, 150(1), e2022057990. <a href="https://doi.org/10.1542/peds.2022-057990" target="_blank" rel="noopener">Consultar referencia</a></li>
+        <li>Centers for Disease Control and Prevention. (2024). Providing Care for Babies to Sleep Safely. <a href="https://www.cdc.gov/sudden-infant-death/sleep-safely/" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Organización Mundial de la Salud. Essential newborn care. <a href="https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Organización Mundial de la Salud. (2022). Caring for a newborn. <a href="https://www.who.int/tools/your-life-your-health/life-phase/newborns-and-children-under-5-years/caring-for-newborns" target="_blank" rel="noopener">Consultar fuente</a></li>
+        <li>Secretaría de Salud, Gobierno de México. (2023). Cartilla Nacional de Salud: Niñas y niños de 0 a 9 años. <a href="https://www.gob.mx/cms/uploads/attachment/file/894123/Cartilla_Ni_os_2023.pdf" target="_blank" rel="noopener">Consultar documento</a></li>
+      </ul>
+    </section>
+
+    <section class="content-section creators" id="creadores">
+      <div class="section-heading">
+        <h2>Creadores de la página web</h2>
+      </div>
+      <p>
+        Aguilar López Brallam, Aguilar López Jordi, Alfaro Vázquez Abrancilia, Cárdenas Muños Keyla,
+        Castellanos Pérez Bet-el Montserrat, Castillejos Marroquín Vanesa Yurit, Cruz De León Daniela,
+        Garay Hernández Norma Yuliana, García Ortiz Yucendi Mareni, García Roblero Kelita Beatriz,
+        Gutiérrez Meza Alix Sahian, Jaime Torres Jacob, Juárez Velázquez Yaremi, López Lara Mariana,
+        López Méndez Alan, Lucas coutiño Esmeralda, Maldonado Camposeco Fernando Gael,
+        Marroquín Bravo Mariana, Marroquín Díaz Yoali, Marroquín Marroquín Daniela,
+        Mazariegos Martínez Luis Mario, Ortiz Villatoro Marjorie, Ozuna Ángel Concepción Guadalupe,
+        Pacheco García Liliana Concepción, Pérez Gómez Mercedes, Pérez López Harumi,
+        Rivera Gómez Berthita Casandra, Roblero López Valeria, Roblero Pérez Aracely Eliodora,
+        Rodríguez Zacarías Nelly Concepción, Ruiz Marroquín Diana, Ruiz Reyes Talita Polet,
+        Tovilla Marroquín María Rubicela, Vázquez Velázquez Viridiana, Zamorano Sánchez Roxana Noemí.
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
