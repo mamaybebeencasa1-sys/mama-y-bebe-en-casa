@@ -321,6 +321,15 @@ body {
   display: none;
 }
 
+.app-shell.content-view > .account-corner-button {
+  display: none;
+}
+
+.app-shell > .account-corner-button {
+  align-self: flex-start;
+  margin: 0 0 18px;
+}
+
 .home-resource-links {
   display: flex;
   flex-wrap: wrap;
