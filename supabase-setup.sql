@@ -137,6 +137,74 @@ create policy "Admins can remove public resource files"
   to authenticated
   using (bucket_id = 'public-resources' and public.is_admin());
 
+create table if not exists public.site_visitor_counter (
+  singleton boolean primary key default true check (singleton),
+  total_visitors bigint not null default 0 check (total_visitors >= 0)
+);
+
+insert into public.site_visitor_counter (singleton, total_visitors)
+values (true, 0)
+on conflict (singleton) do nothing;
+
+create table if not exists public.site_visitors (
+  visitor_id uuid primary key,
+  visitor_number bigint not null unique check (visitor_number > 0),
+  first_seen_at timestamptz not null default now()
+);
+
+alter table public.site_visitor_counter enable row level security;
+alter table public.site_visitors enable row level security;
+revoke all on public.site_visitor_counter, public.site_visitors from public, anon, authenticated;
+
+create or replace function public.register_site_visitor(p_visitor_id uuid)
+returns table(visitor_number bigint, total_visitors bigint)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_total_visitors bigint;
+  v_visitor_number bigint;
+begin
+  if p_visitor_id is null then
+    raise exception 'Visitor ID is required';
+  end if;
+
+  select counter.total_visitors
+  into v_total_visitors
+  from public.site_visitor_counter as counter
+  where counter.singleton = true
+  for update;
+
+  if v_total_visitors is null then
+    raise exception 'Visitor counter is not initialized';
+  end if;
+
+  select visitors.visitor_number
+  into v_visitor_number
+  from public.site_visitors as visitors
+  where visitors.visitor_id = p_visitor_id;
+
+  if v_visitor_number is null then
+    v_total_visitors := v_total_visitors + 1;
+    v_visitor_number := v_total_visitors;
+
+    insert into public.site_visitors (visitor_id, visitor_number)
+    values (p_visitor_id, v_visitor_number);
+
+    update public.site_visitor_counter
+    set total_visitors = v_total_visitors
+    where singleton = true;
+  end if;
+
+  return query
+  select v_visitor_number, v_total_visitors;
+end;
+$$;
+
+revoke all on function public.register_site_visitor(uuid) from public, anon, authenticated;
+grant execute on function public.register_site_visitor(uuid) to anon, authenticated;
+
 -- After registering the administrator account, replace the email and run:
 -- update public.profiles
 -- set role = 'admin'
