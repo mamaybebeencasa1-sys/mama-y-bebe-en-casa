@@ -1,4 +1,4 @@
-import { supabase } from "./supabase-auth.js";
+import { supabase } from "./supabase-auth.js?v=admin-1";
 
 const storageBucket = "public-resources";
 const maximumFileSize = 20 * 1024 * 1024;
