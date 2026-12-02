@@ -9,6 +9,8 @@ const allowedImageTypes = new Map([
 ]);
 const publicResourceStatus = document.querySelector("#public-resource-status");
 const publicResourceList = document.querySelector("#public-resource-list");
+const publishedResourceMenu = document.querySelector("#published-resource-menu-items");
+const publishedResourceSections = document.querySelector("#published-resource-sections");
 const adminPanel = document.querySelector("#admin-resource-panel");
 const adminStatus = document.querySelector("#resource-admin-status");
 const adminResourceList = document.querySelector("#admin-resource-list");
@@ -59,6 +61,26 @@ function validateYouTubeUrl(value) {
   return url.toString();
 }
 
+function getYouTubeEmbedUrl(value) {
+  const url = new URL(validateYouTubeUrl(value));
+  let videoId = null;
+
+  if (url.hostname.toLowerCase() === "youtu.be") {
+    videoId = url.pathname.split("/").filter(Boolean)[0];
+  } else if (url.pathname === "/watch") {
+    videoId = url.searchParams.get("v");
+  } else {
+    const pathParts = url.pathname.split("/").filter(Boolean);
+    if (["embed", "shorts", "live"].includes(pathParts[0])) {
+      videoId = pathParts[1];
+    }
+  }
+
+  return videoId && /^[\w-]{11}$/.test(videoId)
+    ? `https://www.youtube.com/embed/${videoId}`
+    : null;
+}
+
 function createResourceCard(resource) {
   const card = document.createElement("article");
   card.className = "resource-card";
@@ -104,8 +126,96 @@ function createResourceCard(resource) {
   return card;
 }
 
+function createResourceSection(resource) {
+  const section = document.createElement("section");
+  section.className = "guide published-resource-section";
+  section.id = `published-resource-${resource.id}`;
+  section.hidden = true;
+
+  const sectionHeading = document.createElement("div");
+  sectionHeading.className = "section-heading";
+
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = "Material de la comunidad";
+
+  const heading = document.createElement("h2");
+  heading.textContent = resource.title;
+  sectionHeading.append(eyebrow, heading);
+  section.append(sectionHeading);
+
+  const card = document.createElement("article");
+  card.className = "resource-card published-resource-card";
+
+  const informationHeading = document.createElement("h3");
+  informationHeading.textContent = "Información";
+  card.append(informationHeading);
+
+  const content = document.createElement("p");
+  content.textContent = resource.content;
+  card.append(content);
+
+  if (resource.image_path) {
+    const image = document.createElement("img");
+    image.src = getPublicFileUrl(resource.image_path);
+    image.alt = resource.title;
+    image.loading = "lazy";
+    card.append(image);
+  }
+
+  if (resource.pdf_path) {
+    const pdfLink = document.createElement("a");
+    pdfLink.className = "secondary-resource";
+    pdfLink.href = getPublicFileUrl(resource.pdf_path);
+    pdfLink.target = "_blank";
+    pdfLink.rel = "noopener";
+    pdfLink.textContent = "Abrir documento PDF";
+    card.append(pdfLink);
+  }
+
+  if (resource.youtube_url) {
+    try {
+      const embedUrl = getYouTubeEmbedUrl(resource.youtube_url);
+      if (embedUrl) {
+        const videoHeading = document.createElement("h3");
+        videoHeading.textContent = "Video";
+
+        const videoWindow = document.createElement("div");
+        videoWindow.className = "youtube-window";
+
+        const iframe = document.createElement("iframe");
+        iframe.src = embedUrl;
+        iframe.title = `Video: ${resource.title}`;
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        videoWindow.append(iframe);
+
+        const videoLink = document.createElement("a");
+        videoLink.className = "youtube-link";
+        videoLink.href = validateYouTubeUrl(resource.youtube_url);
+        videoLink.target = "_blank";
+        videoLink.rel = "noopener";
+        videoLink.textContent = "Abrir video en YouTube";
+
+        card.append(videoHeading, videoWindow, videoLink);
+      } else {
+        console.error("Se omitió un enlace de video no compatible con la reproducción integrada.");
+      }
+    } catch (error) {
+      console.error("Se omitió un enlace de video no válido.", error);
+    }
+  }
+
+  section.append(card);
+  return section;
+}
+
 function renderPublicResources(resources) {
   publicResourceList.replaceChildren();
+  publishedResourceMenu.replaceChildren();
+  publishedResourceSections.replaceChildren();
 
   if (resources.length === 0) {
     setStatus(publicResourceStatus, "Todavía no hay materiales publicados.");
@@ -114,8 +224,20 @@ function renderPublicResources(resources) {
 
   resources.forEach((resource) => {
     publicResourceList.append(createResourceCard(resource));
+
+    const menuLink = document.createElement("a");
+    menuLink.href = `#published-resource-${resource.id}`;
+    menuLink.textContent = resource.title;
+    publishedResourceMenu.append(menuLink);
+
+    publishedResourceSections.append(createResourceSection(resource));
   });
+
   setStatus(publicResourceStatus, `${resources.length} material${resources.length === 1 ? "" : "es"} publicado${resources.length === 1 ? "" : "s"}.`);
+
+  const initialResourceLink = Array.from(publishedResourceMenu.querySelectorAll("a"))
+    .find((link) => link.hash === window.location.hash);
+  if (initialResourceLink) initialResourceLink.click();
 }
 
 function renderAdminResources(resources) {

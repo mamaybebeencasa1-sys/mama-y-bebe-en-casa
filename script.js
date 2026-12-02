@@ -53,7 +53,6 @@ const appShell = document.querySelector(".app-shell");
 const homeReturnButton = document.querySelector("#home-return");
 const accountMenuContainer = document.querySelector(".account-menu-container");
 const accountDropdown = document.querySelector("#account-menu");
-const contentSections = Array.from(document.querySelectorAll(".app-shell > section:not(.presentation)"));
 let previousScrollY = window.scrollY;
 let scrollUpdatePending = false;
 
@@ -296,6 +295,9 @@ const menuSectionIds = {
 };
 
 function resolveContentSections(sectionIds) {
+  const contentSections = Array.from(document.querySelectorAll(
+    ".app-shell > section:not(.presentation), #published-resource-sections > section"
+  ));
   return sectionIds.map((id) => {
     const section = contentSections.find((candidate) => candidate.id === id);
     if (!section) {
@@ -307,7 +309,7 @@ function resolveContentSections(sectionIds) {
 
 function showContentSections(sectionIds, focusTarget) {
   const selectedSections = new Set(resolveContentSections(sectionIds));
-  contentSections.forEach((section) => {
+  document.querySelectorAll(".app-shell > section:not(.presentation), #published-resource-sections > section").forEach((section) => {
     section.hidden = !selectedSections.has(section);
   });
   appShell.classList.add("content-view");
@@ -324,7 +326,7 @@ function showContentSections(sectionIds, focusTarget) {
 }
 
 function showHomePage() {
-  contentSections.forEach((section) => {
+  document.querySelectorAll(".app-shell > section:not(.presentation), #published-resource-sections > section").forEach((section) => {
     section.hidden = true;
   });
   appShell.classList.remove("content-view");
@@ -332,7 +334,7 @@ function showHomePage() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-contentSections.forEach((section) => {
+document.querySelectorAll(".app-shell > section:not(.presentation), #published-resource-sections > section").forEach((section) => {
   section.hidden = true;
 });
 

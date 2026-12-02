@@ -1023,6 +1023,14 @@ body.scroll-controls-hidden .home-return-button {
   white-space: pre-wrap;
 }
 
+.published-resource-card h3:not(:first-child) {
+  margin-top: 8px;
+}
+
+.published-resource-card .youtube-window {
+  width: 100%;
+}
+
 .resource-card img {
   display: block;
   width: 100%;
