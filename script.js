@@ -259,6 +259,7 @@ const viewSectionIds = {
   bebe: ["cuidados-recien-nacido-casa", "sueno-seguro", "senales-alarma-bebe"],
   fuentes: ["referencias"],
   creadores: ["creadores"],
+  "materiales-nuevos": ["materiales-nuevos"],
   cuenta: ["cuenta"],
   "admin-citas": ["admin-citas"],
   "agendar-cita": ["agendar-cita"]
@@ -348,6 +349,23 @@ document.querySelectorAll("[data-view]").forEach((button) => {
     }
     showContentSections(sectionIds);
   });
+});
+
+document.querySelector(".menu").addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-published-resource]");
+  if (!link) return;
+
+  event.preventDefault();
+  const targetId = link.getAttribute("href").slice(1);
+  const target = document.getElementById(targetId);
+  const targetSection = target && target.closest("section");
+
+  if (!targetSection) {
+    console.error(`No se encontró la sección del material publicado "#${targetId}".`);
+    return;
+  }
+
+  showContentSections([targetSection.id], target);
 });
 
 dropdownOptions.addEventListener("click", (event) => {

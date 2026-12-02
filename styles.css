@@ -227,6 +227,11 @@ body {
   transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
+.published-resource-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .menu-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 13px 28px rgba(164, 58, 98, 0.24);

@@ -9,7 +9,7 @@ const allowedImageTypes = new Map([
 ]);
 const publicResourceStatus = document.querySelector("#public-resource-status");
 const publicResourceList = document.querySelector("#public-resource-list");
-const publishedResourceMenu = document.querySelector("#published-resource-menu-items");
+const mainMenu = document.querySelector(".menu");
 const publishedResourceSections = document.querySelector("#published-resource-sections");
 const adminPanel = document.querySelector("#admin-resource-panel");
 const adminStatus = document.querySelector("#resource-admin-status");
@@ -212,9 +212,32 @@ function createResourceSection(resource) {
   return section;
 }
 
+function createResourceMenuButton(resource) {
+  const menuButton = document.createElement("a");
+  menuButton.className = "menu-button published-resource-menu-button";
+  menuButton.href = `#published-resource-${resource.id}`;
+  menuButton.dataset.publishedResource = "";
+
+  const title = document.createElement("span");
+  title.className = "published-resource-title";
+  title.textContent = resource.title;
+
+  const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  arrow.classList.add("arrow");
+  arrow.setAttribute("viewBox", "0 0 24 24");
+  arrow.setAttribute("aria-hidden", "true");
+
+  const arrowPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  arrowPath.setAttribute("d", "M9 5l7 7-7 7");
+  arrow.append(arrowPath);
+  menuButton.append(title, arrow);
+
+  return menuButton;
+}
+
 function renderPublicResources(resources) {
   publicResourceList.replaceChildren();
-  publishedResourceMenu.replaceChildren();
+  mainMenu.querySelectorAll(".published-resource-menu-button").forEach((button) => button.remove());
   publishedResourceSections.replaceChildren();
 
   if (resources.length === 0) {
@@ -224,18 +247,13 @@ function renderPublicResources(resources) {
 
   resources.forEach((resource) => {
     publicResourceList.append(createResourceCard(resource));
-
-    const menuLink = document.createElement("a");
-    menuLink.href = `#published-resource-${resource.id}`;
-    menuLink.textContent = resource.title;
-    publishedResourceMenu.append(menuLink);
-
+    mainMenu.append(createResourceMenuButton(resource));
     publishedResourceSections.append(createResourceSection(resource));
   });
 
   setStatus(publicResourceStatus, `${resources.length} material${resources.length === 1 ? "" : "es"} publicado${resources.length === 1 ? "" : "s"}.`);
 
-  const initialResourceLink = Array.from(publishedResourceMenu.querySelectorAll("a"))
+  const initialResourceLink = Array.from(mainMenu.querySelectorAll(".published-resource-menu-button"))
     .find((link) => link.hash === window.location.hash);
   if (initialResourceLink) initialResourceLink.click();
 }
