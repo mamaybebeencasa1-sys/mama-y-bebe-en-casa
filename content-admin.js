@@ -27,6 +27,7 @@ const currentPdfTools = document.querySelector("#current-pdf-tools");
 const currentPdfLink = document.querySelector("#current-pdf-link");
 const saveResourceButton = document.querySelector("#resource-save");
 const cancelEditButton = document.querySelector("#resource-cancel-edit");
+const deleteResourceButton = document.querySelector("#resource-delete");
 let editingResource = null;
 let resourceRows = [];
 
@@ -139,7 +140,11 @@ function renderAdminResources(resources) {
     editButton.type = "button";
     editButton.textContent = "Editar";
     editButton.addEventListener("click", () => beginEditingResource(resource));
-    row.append(editButton);
+
+    const actions = document.createElement("div");
+    actions.className = "resource-card-actions";
+    actions.append(editButton);
+    row.append(actions);
     adminResourceList.append(row);
   });
 }
@@ -177,6 +182,7 @@ function beginEditingResource(resource) {
 
   saveResourceButton.textContent = "Guardar cambios";
   cancelEditButton.hidden = false;
+  deleteResourceButton.hidden = false;
   setStatus(adminStatus, "Editando material.");
   resourceForm.scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -187,8 +193,62 @@ function resetResourceForm() {
   resourceFormHeading.textContent = "Agregar material";
   saveResourceButton.textContent = "Publicar material";
   cancelEditButton.hidden = true;
+  deleteResourceButton.hidden = true;
   currentImageTools.hidden = true;
   currentPdfTools.hidden = true;
+}
+
+async function deleteResource(resource, button) {
+  if (!window.confirm(`¿Eliminar el material "${resource.title}"? Esta acción no se puede deshacer.`)) return;
+
+  button.disabled = true;
+  try {
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) {
+      throw new Error("Inicia sesión con una cuenta administradora para eliminar materiales.");
+    }
+
+    const { data: deletedResource, error } = await supabase
+      .from("resources")
+      .delete()
+      .eq("id", resource.id)
+      .select("id")
+      .single();
+    if (error) throw error;
+    if (!deletedResource) throw new Error("No se encontró el material para eliminar.");
+
+    if (editingResource?.id === resource.id) {
+      resetResourceForm();
+    }
+
+    let cleanupError = null;
+    try {
+      cleanupError = await removeUploadedFiles([resource.image_path, resource.pdf_path].filter(Boolean));
+    } catch (error) {
+      cleanupError = error;
+    }
+
+    try {
+      await loadResources();
+    } catch (error) {
+      console.error("El material se eliminó, pero no se pudo actualizar la lista.", error);
+      setStatus(adminStatus, "El material se eliminó, pero no se pudo actualizar la lista.", true);
+      return;
+    }
+
+    if (cleanupError) {
+      console.error("El material se eliminó, pero no se pudieron retirar sus archivos.", cleanupError);
+      setStatus(adminStatus, "Material eliminado; no se pudieron retirar sus archivos del almacenamiento.", true);
+    } else {
+      setStatus(adminStatus, "Material eliminado correctamente.");
+    }
+  } catch (error) {
+    console.error("No se pudo eliminar el material.", error);
+    setStatus(adminStatus, error.message || "No se pudo eliminar el material.", true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function validateFile(file, acceptedTypes, kind) {
@@ -342,6 +402,12 @@ resourceForm.addEventListener("submit", async (event) => {
 cancelEditButton.addEventListener("click", () => {
   resetResourceForm();
   setStatus(adminStatus, "Edición cancelada.");
+});
+
+deleteResourceButton.addEventListener("click", () => {
+  if (editingResource) {
+    deleteResource(editingResource, deleteResourceButton);
+  }
 });
 
 async function refreshAdminAccess() {

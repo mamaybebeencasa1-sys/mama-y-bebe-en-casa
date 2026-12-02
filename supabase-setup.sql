@@ -71,7 +71,7 @@ create table if not exists public.resources (
 alter table public.resources enable row level security;
 revoke all on public.resources from anon, authenticated;
 grant select on public.resources to anon, authenticated;
-grant insert, update on public.resources to authenticated;
+grant insert, update, delete on public.resources to authenticated;
 
 drop policy if exists "Anyone can view published resources" on public.resources;
 create policy "Anyone can view published resources"
@@ -94,6 +94,13 @@ create policy "Admins can edit resources"
   to authenticated
   using (public.is_admin())
   with check (public.is_admin());
+
+drop policy if exists "Admins can delete resources" on public.resources;
+create policy "Admins can delete resources"
+  on public.resources
+  for delete
+  to authenticated
+  using (public.is_admin());
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (

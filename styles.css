@@ -1048,6 +1048,16 @@ body.scroll-controls-hidden .home-return-button {
   cursor: pointer;
 }
 
+.delete-resource-button {
+  background: #a32143;
+}
+
+.resource-card-actions button:disabled,
+.resource-form-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .appointment-form {
   max-width: 680px;
   margin-bottom: 24px;
