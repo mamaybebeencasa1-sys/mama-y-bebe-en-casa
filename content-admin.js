@@ -9,6 +9,7 @@ const allowedImageTypes = new Map([
 ]);
 const publicResourceStatus = document.querySelector("#public-resource-status");
 const publicResourceList = document.querySelector("#public-resource-list");
+const publishedResourceMenuCategory = document.querySelector("#published-resource-menu-category");
 const publishedResourceMenu = document.querySelector("#published-resource-menu-items");
 const publishedResourceSections = document.querySelector("#published-resource-sections");
 const adminPanel = document.querySelector("#admin-resource-panel");
@@ -224,6 +225,7 @@ function renderPublicResources(resources) {
   publicResourceList.replaceChildren();
   publishedResourceMenu.querySelectorAll(".published-resource-link").forEach((link) => link.remove());
   publishedResourceSections.replaceChildren();
+  publishedResourceMenuCategory.hidden = resources.length === 0;
 
   if (resources.length === 0) {
     setStatus(publicResourceStatus, "Todavía no hay materiales publicados.");
