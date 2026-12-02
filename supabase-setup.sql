@@ -211,19 +211,34 @@ create table if not exists public.appointments (
   visitor_name text not null check (char_length(btrim(visitor_name)) between 1 and 100),
   contact_phone text not null check (char_length(btrim(contact_phone)) between 7 and 25),
   requested_at timestamp without time zone not null,
-  status text not null default 'pending' check (status in ('pending', 'confirmed', 'cancelled')),
+  scheduled_at timestamp without time zone,
+  suggested_at timestamp without time zone,
+  status text not null default 'pending' check (status in ('pending', 'suggested', 'confirmed', 'cancelled')),
   created_at timestamptz not null default now()
 );
+
+alter table public.appointments
+  add column if not exists scheduled_at timestamp without time zone,
+  add column if not exists suggested_at timestamp without time zone;
+
+alter table public.appointments
+  drop constraint if exists appointments_status_check;
+alter table public.appointments
+  add constraint appointments_status_check
+  check (status in ('pending', 'suggested', 'confirmed', 'cancelled'));
 
 create index if not exists appointments_user_id_requested_at_idx
   on public.appointments (user_id, requested_at desc);
 create index if not exists appointments_requested_at_idx
   on public.appointments (requested_at desc);
+create unique index if not exists appointments_scheduled_at_confirmed_idx
+  on public.appointments (scheduled_at)
+  where status = 'confirmed' and scheduled_at is not null;
 
 alter table public.appointments enable row level security;
 revoke all on public.appointments from public, anon, authenticated;
 grant select, insert on public.appointments to authenticated;
-grant update (status) on public.appointments to authenticated;
+grant update (status, scheduled_at, suggested_at) on public.appointments to authenticated;
 
 drop policy if exists "Users can read their own appointments and admins can read all" on public.appointments;
 create policy "Users can read their own appointments and admins can read all"
@@ -250,6 +265,56 @@ create policy "Admins can update appointment status"
   to authenticated
   using (public.is_admin())
   with check (public.is_admin());
+
+create or replace function public.accept_appointment_suggestion(p_appointment_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id uuid;
+  v_suggested_at timestamp without time zone;
+  v_status text;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Inicia sesión para aceptar la sugerencia.';
+  end if;
+
+  select appointment.user_id, appointment.suggested_at, appointment.status
+  into v_user_id, v_suggested_at, v_status
+  from public.appointments as appointment
+  where appointment.id = p_appointment_id
+  for update;
+
+  if not found or v_user_id <> (select auth.uid()) or v_status <> 'suggested' or v_suggested_at is null then
+    raise exception 'La sugerencia ya no está disponible.';
+  end if;
+  if v_suggested_at <= (now() at time zone 'America/Mexico_City') then
+    raise exception 'El horario sugerido ya pasó.';
+  end if;
+  if exists (
+    select 1
+    from public.appointments as appointment
+    where appointment.status = 'confirmed'
+      and appointment.id <> p_appointment_id
+      and coalesce(appointment.scheduled_at, appointment.requested_at) = v_suggested_at
+  ) then
+    raise exception 'Ese horario ya no está disponible. Solicita otra sugerencia.';
+  end if;
+
+  update public.appointments
+  set status = 'confirmed',
+      scheduled_at = v_suggested_at,
+      suggested_at = null
+  where id = p_appointment_id;
+
+  return true;
+end;
+$$;
+
+revoke all on function public.accept_appointment_suggestion(uuid) from public, anon;
+grant execute on function public.accept_appointment_suggestion(uuid) to authenticated;
 
 -- After registering the administrator account, replace the email and run:
 -- update public.profiles

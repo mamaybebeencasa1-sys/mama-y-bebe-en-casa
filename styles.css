@@ -1057,6 +1057,41 @@ body.scroll-controls-hidden .home-return-button {
   margin: 0;
 }
 
+.appointment-agenda {
+  max-width: 760px;
+  margin: 20px 0 30px;
+  padding: 18px;
+  border: 1px solid var(--rose-300);
+  border-radius: 14px;
+  background: #fff9fb;
+}
+
+.appointment-agenda h3 {
+  margin: 0 0 12px;
+  color: var(--rose-900);
+}
+
+.appointment-agenda label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.appointment-agenda input,
+.appointment-status-control input {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--rose-300);
+  border-radius: 10px;
+  color: var(--text);
+  background: white;
+  font: inherit;
+}
+
+.appointment-agenda .small-note {
+  margin: 8px 0;
+}
+
 .appointment-list-heading {
   margin: 24px 0 12px;
   color: var(--rose-900);
@@ -1066,16 +1101,6 @@ body.scroll-controls-hidden .home-return-button {
   display: grid;
   gap: 8px;
   margin-top: 12px;
-}
-
-.appointment-status-control select {
-  min-height: 42px;
-  padding: 8px 10px;
-  border: 1px solid var(--rose-300);
-  border-radius: 10px;
-  color: var(--text);
-  background: white;
-  font: inherit;
 }
 
 .appointment-status-control button {

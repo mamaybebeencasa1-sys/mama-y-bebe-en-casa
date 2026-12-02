@@ -2730,6 +2730,15 @@
       <p id="admin-appointments-access" class="account-status" role="status" aria-live="polite">Esta sección es solo para cuentas administradoras.</p>
       <div id="admin-appointments-content" hidden>
         <p id="admin-appointments-status" class="account-status" role="status" aria-live="polite"></p>
+        <section class="appointment-agenda" aria-labelledby="appointment-agenda-heading">
+          <h3 id="appointment-agenda-heading">Agenda de citas confirmadas</h3>
+          <label for="admin-agenda-date">Consultar día</label>
+          <input id="admin-agenda-date" type="date">
+          <p class="small-note">Los horarios que aparecen están ocupados. Las solicitudes pendientes no reservan horario.</p>
+          <p id="admin-agenda-status" class="account-status" role="status" aria-live="polite"></p>
+          <div id="admin-agenda-list" class="resource-list"></div>
+        </section>
+        <h3 class="appointment-list-heading">Solicitudes de cita</h3>
         <div id="admin-appointments-list" class="resource-list"></div>
       </div>
     </section>
@@ -2751,6 +2760,6 @@
   <script type="module" src="supabase-auth.js?v=appointments-1"></script>
   <script type="module" src="content-admin.js?v=appointments-1"></script>
   <script type="module" src="visitor-counter.js?v=appointments-1"></script>
-  <script type="module" src="appointments.js?v=appointments-1"></script>
+  <script type="module" src="appointments.js?v=appointments-2"></script>
 </body>
 </html>
