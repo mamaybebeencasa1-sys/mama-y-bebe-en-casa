@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=published-menu-1">
+  <link rel="stylesheet" href="styles.css?v=published-menu-2">
 </head>
 <body>
   <aside class="visitor-counter" id="visitor-counter" aria-label="Contador de visitantes">
@@ -96,6 +96,15 @@
               <a href="#anticoncepcion-salud-sexual">Anticoncepción y salud sexual</a>
             </div>
           </div>
+          <div class="dropdown-category">
+            <button class="dropdown-category-button" type="button" aria-expanded="false" aria-controls="published-resource-menu-items">
+              <span>Materiales nuevos</span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+            </button>
+            <div class="dropdown-suboptions" id="published-resource-menu-items">
+              <a href="#materiales-nuevos">Ver todos los materiales</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -123,13 +132,7 @@
         <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <a class="menu-button" href="#materiales-nuevos" data-view="materiales-nuevos">
-        <span class="button-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
-        </span>
-        <span>Materiales nuevos</span>
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </a>
+
     </nav>
 
     <section class="presentation" aria-label="Presentación">
@@ -2765,9 +2768,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="script.js?v=published-menu-1"></script>
+  <script src="script.js?v=published-menu-2"></script>
   <script type="module" src="supabase-auth.js?v=appointments-1"></script>
-  <script type="module" src="content-admin.js?v=published-menu-1"></script>
+  <script type="module" src="content-admin.js?v=published-menu-2"></script>
   <script type="module" src="visitor-counter.js?v=appointments-1"></script>
   <script type="module" src="appointments.js?v=appointments-2"></script>
 </body>
